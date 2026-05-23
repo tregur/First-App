@@ -1,0 +1,55 @@
+{
+  "color": {
+    "bg": {
+      "canvas":    { "$value": "{color.neutral.0}",   "$type": "color" },
+      "surface":   { "$value": "{color.neutral.50}",  "$type": "color" },
+      "raised":    { "$value": "{color.neutral.0}",   "$type": "color" },
+      "subtle":    { "$value": "{color.neutral.100}", "$type": "color" },
+      "inverse":   { "$value": "{color.neutral.900}", "$type": "color" }
+    },
+    "fg": {
+      "default":   { "$value": "{color.neutral.900}", "$type": "color" },
+      "muted":     { "$value": "{color.neutral.600}", "$type": "color" },
+      "subtle":    { "$value": "{color.neutral.500}", "$type": "color" },
+      "onInverse": { "$value": "{color.neutral.0}",   "$type": "color" },
+      "onAccent":  { "$value": "{color.neutral.0}",   "$type": "color" }
+    },
+    "border": {
+      "default": { "$value": "{color.neutral.200}", "$type": "color" },
+      "strong":  { "$value": "{color.neutral.300}", "$type": "color" },
+      "focus":   { "$value": "{color.blue.500}",    "$type": "color" }
+    },
+    "action": {
+      "primary":         { "$value": "{color.blue.600}", "$type": "color" },
+      "primaryHover":    { "$value": "{color.blue.700}", "$type": "color" },
+      "primaryActive":   { "$value": "{color.blue.900}", "$type": "color" }
+    },
+    "status": {
+      "success": { "$value": "{color.green.700}", "$type": "color" },
+      "danger":  { "$value": "{color.red.700}",   "$type": "color" },
+      "warning": { "$value": "{color.amber.700}", "$type": "color" }
+    }
+  },
+  "radius": {
+    "control": { "$value": "{radius.md}", "$type": "dimension" },
+    "surface": { "$value": "{radius.lg}", "$type": "dimension" },
+    "pill":    { "$value": "{radius.full}", "$type": "dimension" }
+  },
+  "space": {
+    "inset": {
+      "sm": { "$value": "{space.3}", "$type": "dimension" },
+      "md": { "$value": "{space.5}", "$type": "dimension" },
+      "lg": { "$value": "{space.6}", "$type": "dimension" }
+    },
+    "stack": {
+      "sm": { "$value": "{space.3}", "$type": "dimension" },
+      "md": { "$value": "{space.5}", "$type": "dimension" },
+      "lg": { "$value": "{space.7}", "$type": "dimension" }
+    }
+  },
+  "type": {
+    "body":  { "$value": "{fontSize.base}", "$type": "dimension" },
+    "label": { "$value": "{fontSize.sm}",   "$type": "dimension" },
+    "title": { "$value": "{fontSize.xl}",   "$type": "dimension" }
+  }
+}

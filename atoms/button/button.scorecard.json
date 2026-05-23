@@ -1,0 +1,26 @@
+{
+  "component": "atoms/button",
+  "lastEvaluated": "2026-05-23T10:00:00Z",
+  "useCases": [
+    { "name": "Submit a form",                "supported": true,  "notes": "primary, type=submit" },
+    { "name": "Trigger a destructive action", "supported": true,  "notes": "danger variant; pair with confirm dialog" },
+    { "name": "Cancel / dismiss",             "supported": true,  "notes": "secondary or ghost" },
+    { "name": "Navigate to another page",     "supported": true,  "notes": "render as <a class='btn'>" },
+    { "name": "Trigger async work",           "supported": true,  "notes": "aria-busy='true' shows spinner" },
+    { "name": "Toolbar action with icon",     "supported": true,  "notes": "gap reserved for leading icon; size sm" },
+    { "name": "Icon-only action",             "supported": false, "notes": "needs explicit IconButton variant" },
+    { "name": "Split-button menu",            "supported": false, "notes": "future organism" },
+    { "name": "Toggle (on/off)",              "supported": false, "notes": "use ToggleButton (planned)" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 5, "note": "focus-visible, aria-busy, disabled, reduced-motion all covered" },
+    "composability":   { "score": 4, "note": "verified in forms + toolbars; missing dialog/menu host coverage until those exist" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard all present and current" },
+    "previewCoverage": { "score": 4, "note": "all variants × states present, but no preview for as-link disabled and danger-loading" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 9,
+  "compositeScore": 8,
+  "band": "Stable"
+}

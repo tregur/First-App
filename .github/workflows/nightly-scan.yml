@@ -1,0 +1,64 @@
+name: Nightly structural scan
+
+# This workflow runs the deterministic part of the nightly review:
+# token build + structural scan + previews. The output (reports/scan-latest.json)
+# is what the scheduled Claude session reads to draft the morning report.
+#
+# The scheduled Claude session (configured separately in Claude Code on the
+# web) is what writes to Notion / Google Docs — that part can't run inside
+# GitHub Actions because the Notion + Drive MCP servers only exist in a
+# Claude session.
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 02:00 UTC every day
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "tokens/**"
+      - "atoms/**"
+      - "molecules/**"
+      - "organisms/**"
+      - "templates/**"
+      - "pages/**"
+      - "scripts/**"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build tokens
+        run: node scripts/build-tokens.mjs
+
+      - name: Scan structure
+        run: node scripts/scan-structure.mjs
+
+      - name: Build previews
+        run: node scripts/build-previews.mjs
+
+      - name: Upload scan as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-${{ github.run_id }}
+          path: |
+            reports/scan-latest.json
+            tokens/build/tokens.css
+            previews/index.html
+
+      - name: Fail if structural errors exist
+        run: |
+          ERRORS=$(node -e "console.log(JSON.parse(require('fs').readFileSync('reports/scan-latest.json','utf8')).totals.errors)")
+          if [ "$ERRORS" -gt 0 ]; then
+            echo "Found $ERRORS structural error(s) — see reports/scan-latest.json"
+            exit 1
+          fi

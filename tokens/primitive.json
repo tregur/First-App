@@ -1,0 +1,106 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "neutral": {
+      "0":   { "$value": "#ffffff", "$type": "color" },
+      "50":  { "$value": "#f8fafc", "$type": "color" },
+      "100": { "$value": "#f1f5f9", "$type": "color" },
+      "200": { "$value": "#e2e8f0", "$type": "color" },
+      "300": { "$value": "#cbd5e1", "$type": "color" },
+      "400": { "$value": "#94a3b8", "$type": "color" },
+      "500": { "$value": "#64748b", "$type": "color" },
+      "600": { "$value": "#475569", "$type": "color" },
+      "700": { "$value": "#334155", "$type": "color" },
+      "800": { "$value": "#1e293b", "$type": "color" },
+      "900": { "$value": "#0f172a", "$type": "color" },
+      "1000": { "$value": "#000000", "$type": "color" }
+    },
+    "blue": {
+      "50":  { "$value": "#eff6ff", "$type": "color" },
+      "100": { "$value": "#dbeafe", "$type": "color" },
+      "300": { "$value": "#93c5fd", "$type": "color" },
+      "500": { "$value": "#3b82f6", "$type": "color" },
+      "600": { "$value": "#2563eb", "$type": "color" },
+      "700": { "$value": "#1d4ed8", "$type": "color" },
+      "900": { "$value": "#1e3a8a", "$type": "color" }
+    },
+    "green": {
+      "100": { "$value": "#dcfce7", "$type": "color" },
+      "500": { "$value": "#22c55e", "$type": "color" },
+      "700": { "$value": "#15803d", "$type": "color" }
+    },
+    "red": {
+      "100": { "$value": "#fee2e2", "$type": "color" },
+      "500": { "$value": "#ef4444", "$type": "color" },
+      "700": { "$value": "#b91c1c", "$type": "color" }
+    },
+    "amber": {
+      "100": { "$value": "#fef3c7", "$type": "color" },
+      "500": { "$value": "#f59e0b", "$type": "color" },
+      "700": { "$value": "#b45309", "$type": "color" }
+    }
+  },
+  "space": {
+    "0":  { "$value": "0",     "$type": "dimension" },
+    "1":  { "$value": "2px",   "$type": "dimension" },
+    "2":  { "$value": "4px",   "$type": "dimension" },
+    "3":  { "$value": "8px",   "$type": "dimension" },
+    "4":  { "$value": "12px",  "$type": "dimension" },
+    "5":  { "$value": "16px",  "$type": "dimension" },
+    "6":  { "$value": "24px",  "$type": "dimension" },
+    "7":  { "$value": "32px",  "$type": "dimension" },
+    "8":  { "$value": "48px",  "$type": "dimension" },
+    "9":  { "$value": "64px",  "$type": "dimension" },
+    "10": { "$value": "96px",  "$type": "dimension" }
+  },
+  "radius": {
+    "none": { "$value": "0",     "$type": "dimension" },
+    "sm":   { "$value": "4px",   "$type": "dimension" },
+    "md":   { "$value": "8px",   "$type": "dimension" },
+    "lg":   { "$value": "12px",  "$type": "dimension" },
+    "xl":   { "$value": "16px",  "$type": "dimension" },
+    "full": { "$value": "9999px", "$type": "dimension" }
+  },
+  "fontFamily": {
+    "sans": { "$value": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", "$type": "fontFamily" },
+    "mono": { "$value": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace", "$type": "fontFamily" }
+  },
+  "fontSize": {
+    "xs":   { "$value": "12px", "$type": "dimension" },
+    "sm":   { "$value": "14px", "$type": "dimension" },
+    "base": { "$value": "16px", "$type": "dimension" },
+    "lg":   { "$value": "18px", "$type": "dimension" },
+    "xl":   { "$value": "20px", "$type": "dimension" },
+    "2xl":  { "$value": "24px", "$type": "dimension" },
+    "3xl":  { "$value": "30px", "$type": "dimension" },
+    "4xl":  { "$value": "36px", "$type": "dimension" }
+  },
+  "fontWeight": {
+    "regular":  { "$value": "400", "$type": "fontWeight" },
+    "medium":   { "$value": "500", "$type": "fontWeight" },
+    "semibold": { "$value": "600", "$type": "fontWeight" },
+    "bold":     { "$value": "700", "$type": "fontWeight" }
+  },
+  "lineHeight": {
+    "tight":  { "$value": "1.2", "$type": "number" },
+    "normal": { "$value": "1.5", "$type": "number" },
+    "loose":  { "$value": "1.75", "$type": "number" }
+  },
+  "motion": {
+    "duration": {
+      "instant": { "$value": "0ms",   "$type": "duration" },
+      "fast":    { "$value": "120ms", "$type": "duration" },
+      "base":    { "$value": "200ms", "$type": "duration" },
+      "slow":    { "$value": "320ms", "$type": "duration" }
+    },
+    "easing": {
+      "standard": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" },
+      "emphasized": { "$value": "cubic-bezier(0.3, 0, 0, 1)", "$type": "cubicBezier" }
+    }
+  },
+  "shadow": {
+    "sm": { "$value": "0 1px 2px rgba(15,23,42,0.06)", "$type": "shadow" },
+    "md": { "$value": "0 4px 12px rgba(15,23,42,0.08)", "$type": "shadow" },
+    "lg": { "$value": "0 12px 32px rgba(15,23,42,0.12)", "$type": "shadow" }
+  }
+}

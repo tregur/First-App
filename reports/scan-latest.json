@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-05-23T10:15:52.232Z",
+  "totals": {
+    "components": 1,
+    "perLayer": {
+      "atoms": 1,
+      "molecules": 0,
+      "organisms": 0,
+      "templates": 0,
+      "pages": 0
+    },
+    "issues": 0,
+    "errors": 0
+  },
+  "tokens": {
+    "defined": 130,
+    "orphanCount": 93,
+    "orphanSample": [
+      "--color-neutral-0",
+      "--color-neutral-50",
+      "--color-neutral-100",
+      "--color-neutral-200",
+      "--color-neutral-300",
+      "--color-neutral-400",
+      "--color-neutral-500",
+      "--color-neutral-600",
+      "--color-neutral-700",
+      "--color-neutral-800",
+      "--color-neutral-900",
+      "--color-neutral-1000"
+    ]
+  },
+  "components": [
+    {
+      "layer": "atoms",
+      "name": "button",
+      "files": {
+        "markup": "button.html",
+        "css": "button.css",
+        "scorecard": "button.scorecard.json",
+        "notion": "button.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 9,
+        "supported": 6,
+        "gaps": [
+          "Icon-only action",
+          "Split-button menu",
+          "Toggle (on/off)"
+        ]
+      }
+    }
+  ]
+}

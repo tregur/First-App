@@ -1,0 +1,13 @@
+{
+  "name": "agentic-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A token-driven, agent-maintained design system following Brad Frost's Atomic Design.",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:previews": "node scripts/build-previews.mjs",
+    "scan": "node scripts/scan-structure.mjs",
+    "build": "npm run build:tokens && npm run build:previews && npm run scan"
+  }
+}

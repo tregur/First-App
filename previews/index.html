@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Design System · Index</title>
+  <link rel="stylesheet" href="../tokens/build/tokens.css" />
+  <style>
+    body {
+      font-family: var(--fontFamily-sans);
+      background: var(--color-bg-surface);
+      color: var(--color-fg-default);
+      margin: 0;
+      padding: var(--space-8);
+      max-width: 960px;
+      margin-inline: auto;
+    }
+    h1 { font-size: var(--fontSize-3xl); margin: 0 0 var(--space-3); }
+    p.lede { color: var(--color-fg-muted); margin: 0 0 var(--space-8); }
+    h2 { font-size: var(--fontSize-xl); margin: var(--space-8) 0 var(--space-4); text-transform: capitalize; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    li a {
+      display: block;
+      padding: var(--space-5);
+      background: var(--color-bg-raised);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-surface);
+      color: var(--color-fg-default);
+      text-decoration: none;
+      transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+    }
+    li a:hover { border-color: var(--color-border-focus); }
+    .missing { color: var(--color-fg-subtle); font-style: italic; padding: var(--space-5); }
+    .empty { color: var(--color-fg-subtle); }
+  </style>
+</head>
+<body>
+  <h1>Design System</h1>
+  <p class="lede">Atomic Design hierarchy · token-driven · agent-maintained.</p>
+  
+    <h2>atoms</h2>
+    <ul><li><a href="../atoms/button/preview.html">button</a></li></ul>
+  
+    <h2>molecules</h2>
+    <p class="empty">No components yet.</p>
+  
+    <h2>organisms</h2>
+    <p class="empty">No components yet.</p>
+  
+    <h2>templates</h2>
+    <p class="empty">No components yet.</p>
+  
+    <h2>pages</h2>
+    <p class="empty">No components yet.</p>
+  
+</body>
+</html>

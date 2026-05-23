@@ -1,0 +1,19 @@
+{
+  "$comment": "Fill these IDs in once. The agent reads this file to know where to write Notion pages and Google Docs.",
+  "notion": {
+    "designSystemRootPageId": null,
+    "inspirationDatabaseId": null
+  },
+  "googleDrive": {
+    "changelogFolderId": null
+  },
+  "email": {
+    "morningReportRecipient": "tom.regur@gmail.com"
+  },
+  "timezone": "America/New_York",
+  "schedules": {
+    "nightlyScanUtc": "02:00",
+    "morningReportLocal": "07:00",
+    "dailyChangelogLocal": "23:30"
+  }
+}

@@ -1,0 +1,99 @@
+/* Button atom. Token-only styling — no raw values permitted. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-family: var(--fontFamily-sans);
+  font-weight: var(--button-fontWeight);
+  line-height: var(--lineHeight-tight);
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color            var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color     var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow       var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Sizes */
+.btn--sm { padding: var(--button-paddingY-sm) var(--button-paddingX-sm); font-size: var(--button-fontSize-sm); }
+.btn--md { padding: var(--button-paddingY-md) var(--button-paddingX-md); font-size: var(--button-fontSize-md); }
+.btn--lg { padding: var(--button-paddingY-lg) var(--button-paddingX-lg); font-size: var(--button-fontSize-lg); }
+
+/* Variants */
+.btn--primary {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-fg);
+}
+.btn--primary:hover  { background: var(--button-primary-bgHover); }
+.btn--primary:active { background: var(--button-primary-bgActive); }
+
+.btn--secondary {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-fg);
+  border-color: var(--button-secondary-border);
+}
+.btn--secondary:hover  { background: var(--button-secondary-bgHover); }
+.btn--secondary:active { background: var(--button-secondary-bgActive); }
+
+.btn--ghost {
+  background: var(--button-ghost-bg);
+  color: var(--button-ghost-fg);
+}
+.btn--ghost:hover  { background: var(--button-ghost-bgHover); }
+.btn--ghost:active { background: var(--button-ghost-bgActive); }
+
+.btn--danger {
+  background: var(--button-danger-bg);
+  color: var(--button-danger-fg);
+}
+.btn--danger:hover  { background: var(--button-danger-bgHover); }
+.btn--danger:active { background: var(--button-danger-bgActive); }
+
+/* Focus (visible only via keyboard) */
+.btn:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* States */
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"] {
+  position: relative;
+  color: transparent;
+}
+.btn[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--button-primary-fg);
+  animation: btn-spin var(--motion-duration-slow) linear infinite;
+}
+.btn--secondary[aria-busy="true"]::after,
+.btn--ghost[aria-busy="true"]::after { color: var(--color-fg-default); }
+
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* Full-width modifier */
+.btn--block { width: 100%; }
+
+/* Honor user motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn[aria-busy="true"]::after { animation-duration: 0ms; }
+}
