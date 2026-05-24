@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Input — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="./input.css" />
+  <style>
+    body {
+      font-family: var(--fontFamily-sans);
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-default);
+      margin: 0;
+      padding: var(--space-7);
+    }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .grid { display: grid; gap: var(--space-5); max-width: 480px; }
+    .group { display: flex; gap: var(--space-4); align-items: center; }
+    .label { font-size: var(--fontSize-sm); color: var(--color-fg-subtle); width: 100px; }
+    label.field { display: grid; gap: var(--space-2); font-size: var(--fontSize-sm); color: var(--color-fg-muted); }
+    .error-text { font-size: var(--fontSize-sm); color: var(--color-status-danger); }
+  </style>
+</head>
+<body>
+  <h1>Input</h1>
+
+  <h2>Sizes</h2>
+  <div class="grid">
+    <div class="group"><span class="label">small</span>  <input class="input input--sm" type="text" placeholder="Small" /></div>
+    <div class="group"><span class="label">medium</span> <input class="input input--md" type="text" placeholder="Medium" /></div>
+    <div class="group"><span class="label">large</span>  <input class="input input--lg" type="text" placeholder="Large" /></div>
+  </div>
+
+  <h2>States</h2>
+  <div class="grid">
+    <div class="group"><span class="label">default</span>  <input class="input input--md" type="text" placeholder="you@example.com" /></div>
+    <div class="group"><span class="label">filled</span>   <input class="input input--md" type="text" value="acme-inc" /></div>
+    <div class="group"><span class="label">disabled</span> <input class="input input--md" type="text" value="locked@example.com" disabled /></div>
+    <div class="group"><span class="label">readonly</span> <input class="input input--md" type="text" value="acct_1HxYz9XKf3..." readonly /></div>
+    <div class="group"><span class="label">invalid</span>  <input class="input input--md" type="text" value="not-an-email" aria-invalid="true" aria-describedby="err-1" /></div>
+  </div>
+  <p id="err-1" class="error-text">Please enter a valid email address.</p>
+
+  <h2>Types</h2>
+  <div class="grid">
+    <label class="field">Email
+      <input class="input input--md" type="email" placeholder="you@example.com" />
+    </label>
+    <label class="field">Password
+      <input class="input input--md" type="password" placeholder="••••••••" />
+    </label>
+    <label class="field">Number
+      <input class="input input--md" type="number" placeholder="0" min="0" max="100" />
+    </label>
+    <label class="field">Search
+      <input class="input input--md" type="search" placeholder="Search components…" />
+    </label>
+  </div>
+</body>
+</html>

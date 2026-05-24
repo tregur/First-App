@@ -65,3 +65,18 @@ Entries are ordered by `score` descending, with `status: pending` entries first.
   2. Filtered list with zero results
   3. Permission-restricted region
 - **Score:** 8/10
+
+### Vercel Geist · Input
+- **Source:** https://vercel.com/geist/input
+- **Added:** 2026-05-24
+- **Status:** pending
+- **Why it's worth studying:** the canonical "clean input." Their treatment of prefix/suffix slots (icons, currency, units, `.com`) and inline error display is what we'd lift wholesale to close our Input gap #1.
+- **What we'd take:** the slot pattern (leading/trailing visual + functional slot), inline error placement (right-aligned, color-coded, screen-reader-linked), and the resting-state typography weight.
+- **What we'd leave:** the React/Geist component packaging — pattern only.
+- **Use cases it solves well:**
+  1. Money input (`$` prefix, `.00` suffix)
+  2. URL input (`https://` prefix, `.com` suffix)
+  3. Search bar (search-glyph prefix, clear-X suffix)
+  4. Password with show/hide (eye toggle suffix)
+  5. Inline-validated email (checkmark suffix on valid)
+- **Score:** 8/10 (provisional — full evaluation by tomorrow's nightly)

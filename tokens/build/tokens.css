@@ -133,4 +133,23 @@
   --button-danger-bgHover: #b91c1c;
   --button-danger-bgActive: #b91c1c;
   --button-danger-fg: #ffffff;
+  --input-radius: 8px;
+  --input-fontFamily: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --input-paddingX-sm: 12px;
+  --input-paddingX-md: 16px;
+  --input-paddingX-lg: 16px;
+  --input-paddingY-sm: 4px;
+  --input-paddingY-md: 8px;
+  --input-paddingY-lg: 12px;
+  --input-fontSize-sm: 14px;
+  --input-fontSize-md: 16px;
+  --input-fontSize-lg: 18px;
+  --input-bg: #ffffff;
+  --input-bgDisabled: #f1f5f9;
+  --input-fg: #0f172a;
+  --input-fgPlaceholder: #64748b;
+  --input-border: #e2e8f0;
+  --input-borderHover: #cbd5e1;
+  --input-borderFocus: #3b82f6;
+  --input-borderError: #b91c1c;
 }

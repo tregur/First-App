@@ -40,6 +40,10 @@ Every component shipped to this system MUST have:
 
 A component that doesn't meet the contract is flagged on the next nightly scan.
 
+## The Principles File
+
+`agents/principles.md` is the agent's internalized study of Brad Frost's Atomic Design and the surrounding design-systems lineage. The agent re-reads it before every nightly scan. **Edit this file to change how the agent thinks** — there is no other channel.
+
 ## The Agent Loop
 
 The agent runs on two schedules:

@@ -1,0 +1,60 @@
+/* Input atom. Token-only styling — no raw values permitted. */
+
+.input {
+  display: inline-block;
+  width: 100%;
+  font-family: var(--input-fontFamily);
+  font-weight: var(--fontWeight-regular);
+  line-height: var(--lineHeight-normal);
+  color: var(--input-fg);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow   var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Sizes */
+.input--sm { padding: var(--input-paddingY-sm) var(--input-paddingX-sm); font-size: var(--input-fontSize-sm); }
+.input--md { padding: var(--input-paddingY-md) var(--input-paddingX-md); font-size: var(--input-fontSize-md); }
+.input--lg { padding: var(--input-paddingY-lg) var(--input-paddingX-lg); font-size: var(--input-fontSize-lg); }
+
+.input::placeholder { color: var(--input-fgPlaceholder); }
+
+.input:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--input-borderHover);
+}
+
+/* Focus (always visible — never remove) */
+.input:focus-visible {
+  outline: none;
+  border-color: var(--input-borderFocus);
+  box-shadow: 0 0 0 2px var(--input-borderFocus);
+}
+
+/* Invalid state */
+.input[aria-invalid="true"] {
+  border-color: var(--input-borderError);
+}
+.input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--input-borderError);
+}
+
+/* Disabled */
+.input:disabled {
+  background: var(--input-bgDisabled);
+  color: var(--input-fgPlaceholder);
+  cursor: not-allowed;
+}
+
+/* Readonly looks like static text but stays focusable for copy. */
+.input[readonly] {
+  background: var(--input-bgDisabled);
+  border-color: var(--input-border);
+}
+
+/* Honor user motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .input { transition: none; }
+}

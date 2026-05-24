@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-05-23T10:15:52.232Z",
+  "generatedAt": "2026-05-24T10:12:25.176Z",
   "totals": {
-    "components": 1,
+    "components": 2,
     "perLayer": {
-      "atoms": 1,
+      "atoms": 2,
       "molecules": 0,
       "organisms": 0,
       "templates": 0,
@@ -13,8 +13,8 @@
     "errors": 0
   },
   "tokens": {
-    "defined": 130,
-    "orphanCount": 93,
+    "defined": 149,
+    "orphanCount": 91,
     "orphanSample": [
       "--color-neutral-0",
       "--color-neutral-50",
@@ -48,6 +48,27 @@
           "Icon-only action",
           "Split-button menu",
           "Toggle (on/off)"
+        ]
+      }
+    },
+    {
+      "layer": "atoms",
+      "name": "input",
+      "files": {
+        "markup": "input.html",
+        "css": "input.css",
+        "scorecard": "input.scorecard.json",
+        "notion": "input.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 10,
+        "supported": 6,
+        "gaps": [
+          "Capture text with a prefix/suffix affordance",
+          "Password with show/hide toggle",
+          "Autocomplete from a remote list",
+          "Multi-line entry"
         ]
       }
     }

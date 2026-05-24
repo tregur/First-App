@@ -1,0 +1,27 @@
+{
+  "component": "atoms/input",
+  "lastEvaluated": "2026-05-24T07:00:00Z",
+  "useCases": [
+    { "name": "Capture an email address",         "supported": true,  "notes": "type=email; pair with FormField for validation" },
+    { "name": "Capture a password",               "supported": true,  "notes": "type=password; no show/hide toggle yet" },
+    { "name": "Capture a search query",           "supported": true,  "notes": "type=search; submit on enter" },
+    { "name": "Capture a numeric value",          "supported": true,  "notes": "type=number with min/max/step" },
+    { "name": "Display an invalid-state message", "supported": true,  "notes": "aria-invalid + aria-describedby pattern" },
+    { "name": "Show a copyable read-only token",  "supported": true,  "notes": "[readonly]; remains focusable" },
+    { "name": "Capture text with a prefix/suffix affordance", "supported": false, "notes": "needs leading/trailing slot — planned in FormField" },
+    { "name": "Password with show/hide toggle",   "supported": false, "notes": "needs adjoining toggle button — molecule-level" },
+    { "name": "Autocomplete from a remote list",  "supported": false, "notes": "future Combobox organism" },
+    { "name": "Multi-line entry",                 "supported": false, "notes": "future Textarea atom" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 4, "note": "focus-visible, aria-invalid, disabled, readonly, reduced-motion all covered; gap: relies on consumer for labeling" },
+    "composability":   { "score": 3, "note": "verified standalone + inside <label> field — full forms coverage waits on FormField molecule" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard all present and current" },
+    "previewCoverage": { "score": 5, "note": "every size × every state visible; common input types covered" }
+  },
+  "useCaseScore": 6,
+  "qualityScore": 9,
+  "compositeScore": 7,
+  "band": "Stable"
+}
