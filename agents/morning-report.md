@@ -42,8 +42,8 @@ SCORECARD DELTAS SINCE YESTERDAY
 
 ## Step 3 — Distribute
 
-1. **Email** the report to the user (Gmail MCP, `mcp__Gmail__*`). Subject line above.
-2. **Notion**: append the report as a child page under the design system root page (id supplied in `.agent-config.json`). Use `mcp__Notion__notion-create-pages`.
+1. **Email**: create a Gmail draft addressed to `email.morningReportRecipient` via `mcp__Gmail__create_draft`. The Gmail MCP cannot send; the user clicks Send. Subject line above; body is the plain-text rendering.
+2. **Notion**: append the report as a child page under `notion.designSystemRootPageId` (from `.agent-config.json`). Use `mcp__Notion__notion-create-pages` with `parent.type = "page_id"`. Title format: `Reports · YYYY-MM-DD`.
 3. **Local mirror**: write to `reports/morning/YYYY-MM-DD.md` and commit on `agent/morning/YYYY-MM-DD`.
 
 ## Step 4 — Wait for the user's yes/no

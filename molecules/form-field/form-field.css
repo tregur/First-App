@@ -1,0 +1,49 @@
+/* FormField molecule. Composes Label + Input + helper/error text with proper
+   ARIA wiring. Token-only — no raw values. */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--formField-gap);
+}
+
+.form-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--formField-labelColor);
+  font-family: var(--fontFamily-sans);
+  font-size: var(--formField-labelSize);
+  font-weight: var(--formField-labelWeight);
+  line-height: var(--lineHeight-tight);
+}
+
+.form-field__required {
+  color: var(--formField-requiredColor);
+  font-weight: var(--fontWeight-regular);
+}
+
+.form-field__helper,
+.form-field__error {
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  font-size: var(--formField-helperSize);
+  line-height: var(--lineHeight-normal);
+}
+
+.form-field__helper { color: var(--formField-helperColor); }
+.form-field__error  { color: var(--formField-errorColor); }
+
+/* Inline-row variant — label sits to the left of the input. */
+.form-field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-5);
+}
+.form-field--inline .form-field__label {
+  flex-shrink: 0;
+  min-width: var(--space-10);
+}
+
+/* Disabled label tone — picked up when the input inside is disabled. */
+.form-field:has(.input:disabled) .form-field__label { color: var(--color-fg-muted); }

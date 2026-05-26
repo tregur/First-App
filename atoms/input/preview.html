@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Input — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="./input.css" />
+  <style>
+    body {
+      font-family: var(--fontFamily-sans);
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-default);
+      margin: 0;
+      padding: var(--space-7);
+    }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .stack { display: grid; gap: var(--space-4); max-width: 420px; margin-bottom: var(--space-6); }
+    .label { font-size: var(--fontSize-sm); color: var(--color-fg-subtle); }
+  </style>
+</head>
+<body>
+  <h1>Input</h1>
+
+  <h2>Sizes</h2>
+  <div class="stack">
+    <input class="input input--sm" placeholder="Small input" />
+    <input class="input input--md" placeholder="Medium input (default)" />
+    <input class="input input--lg" placeholder="Large input" />
+  </div>
+
+  <h2>States</h2>
+  <div class="stack">
+    <div><span class="label">default</span><input class="input input--md" placeholder="Default state" /></div>
+    <div><span class="label">filled</span><input class="input input--md" value="alex@example.com" /></div>
+    <div><span class="label">disabled</span><input class="input input--md" value="Read-only value" disabled /></div>
+    <div><span class="label">readonly</span><input class="input input--md" value="Read-only value" readonly /></div>
+    <div><span class="label">error (aria-invalid)</span><input class="input input--md" value="not-an-email" aria-invalid="true" /></div>
+  </div>
+
+  <h2>Types</h2>
+  <div class="stack">
+    <input class="input input--md" type="email" placeholder="email" />
+    <input class="input input--md" type="password" placeholder="password" />
+    <input class="input input--md" type="number" placeholder="number" />
+    <input class="input input--md" type="search" placeholder="search" />
+    <input class="input input--md" type="url" placeholder="https://" />
+    <input class="input input--md" type="tel" placeholder="(555) 555-5555" />
+  </div>
+
+  <h2>Textarea (same class)</h2>
+  <div class="stack">
+    <textarea class="input input--md" rows="4" placeholder="Tell us more..."></textarea>
+  </div>
+
+  <h2>Inline width</h2>
+  <div class="stack" style="grid-auto-flow: column; grid-auto-columns: max-content; gap: var(--space-3); max-width: none;">
+    <input class="input input--md input--inline" style="width: 80px" value="12" />
+    <span class="label" style="align-self: center;">items per page</span>
+  </div>
+</body>
+</html>

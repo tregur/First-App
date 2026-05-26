@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-05-23T10:15:52.232Z",
+  "generatedAt": "2026-05-26T10:14:21.451Z",
   "totals": {
-    "components": 1,
+    "components": 4,
     "perLayer": {
-      "atoms": 1,
-      "molecules": 0,
+      "atoms": 3,
+      "molecules": 1,
       "organisms": 0,
       "templates": 0,
       "pages": 0
@@ -13,8 +13,8 @@
     "errors": 0
   },
   "tokens": {
-    "defined": 130,
-    "orphanCount": 93,
+    "defined": 174,
+    "orphanCount": 91,
     "orphanSample": [
       "--color-neutral-0",
       "--color-neutral-50",
@@ -48,6 +48,65 @@
           "Icon-only action",
           "Split-button menu",
           "Toggle (on/off)"
+        ]
+      }
+    },
+    {
+      "layer": "atoms",
+      "name": "icon",
+      "files": {
+        "markup": "icon.html",
+        "css": "icon.css",
+        "scorecard": "icon.scorecard.json",
+        "notion": "icon.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 8,
+        "supported": 6,
+        "gaps": [
+          "Bitmap / multicolor icon",
+          "Animated micro-interaction"
+        ]
+      }
+    },
+    {
+      "layer": "atoms",
+      "name": "input",
+      "files": {
+        "markup": "input.html",
+        "css": "input.css",
+        "scorecard": "input.scorecard.json",
+        "notion": "input.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 10,
+        "supported": 7,
+        "gaps": [
+          "Prefix / suffix adornment",
+          "Autocomplete dropdown",
+          "Masked input (phone, card)"
+        ]
+      }
+    },
+    {
+      "layer": "molecules",
+      "name": "form-field",
+      "files": {
+        "markup": "form-field.html",
+        "css": "form-field.css",
+        "scorecard": "form-field.scorecard.json",
+        "notion": "form-field.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 9,
+        "supported": 6,
+        "gaps": [
+          "Select / dropdown host",
+          "Checkbox / Radio host",
+          "Field group (two fields side-by-side)"
         ]
       }
     }

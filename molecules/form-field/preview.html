@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FormField — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="../../atoms/input/input.css" />
+  <link rel="stylesheet" href="./form-field.css" />
+  <style>
+    body {
+      font-family: var(--fontFamily-sans);
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-default);
+      margin: 0;
+      padding: var(--space-7);
+    }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    form { display: grid; gap: var(--space-5); max-width: 420px; }
+  </style>
+</head>
+<body>
+  <h1>FormField</h1>
+
+  <h2>Default</h2>
+  <form onsubmit="event.preventDefault();">
+    <div class="form-field">
+      <label class="form-field__label" for="f1-name">Full name</label>
+      <input class="input input--md" id="f1-name" name="name" type="text" placeholder="Ada Lovelace" />
+    </div>
+  </form>
+
+  <h2>With helper text</h2>
+  <form onsubmit="event.preventDefault();">
+    <div class="form-field">
+      <label class="form-field__label" for="f2-email">Email</label>
+      <input class="input input--md" id="f2-email" name="email" type="email" aria-describedby="f2-help" />
+      <p class="form-field__helper" id="f2-help">We'll only use this to send sign-in links.</p>
+    </div>
+  </form>
+
+  <h2>Required</h2>
+  <form onsubmit="event.preventDefault();">
+    <div class="form-field">
+      <label class="form-field__label" for="f3-pwd">
+        Password
+        <span class="form-field__required" aria-hidden="true">*</span>
+      </label>
+      <input class="input input--md" id="f3-pwd" name="password" type="password" required aria-describedby="f3-help" />
+      <p class="form-field__helper" id="f3-help">At least 12 characters.</p>
+    </div>
+  </form>
+
+  <h2>Error state</h2>
+  <form onsubmit="event.preventDefault();">
+    <div class="form-field">
+      <label class="form-field__label" for="f4-email">Email</label>
+      <input class="input input--md" id="f4-email" name="email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="f4-err" />
+      <p class="form-field__error" id="f4-err">Enter a valid email address.</p>
+    </div>
+  </form>
+
+  <h2>Disabled</h2>
+  <form onsubmit="event.preventDefault();">
+    <div class="form-field">
+      <label class="form-field__label" for="f5-org">Organization</label>
+      <input class="input input--md" id="f5-org" name="org" type="text" value="Acme Inc." disabled />
+      <p class="form-field__helper">Contact your admin to change this.</p>
+    </div>
+  </form>
+
+  <h2>Textarea</h2>
+  <form onsubmit="event.preventDefault();">
+    <div class="form-field">
+      <label class="form-field__label" for="f6-bio">Bio</label>
+      <textarea class="input input--md" id="f6-bio" name="bio" rows="4" aria-describedby="f6-help"></textarea>
+      <p class="form-field__helper" id="f6-help">Two or three sentences is plenty.</p>
+    </div>
+  </form>
+
+  <h2>Inline layout</h2>
+  <form onsubmit="event.preventDefault();" style="max-width: 600px;">
+    <div class="form-field form-field--inline">
+      <label class="form-field__label" for="f7-page">Per page</label>
+      <input class="input input--md input--inline" style="width: 100px;" id="f7-page" value="25" />
+    </div>
+  </form>
+</body>
+</html>

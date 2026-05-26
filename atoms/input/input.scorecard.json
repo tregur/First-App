@@ -1,0 +1,27 @@
+{
+  "component": "atoms/input",
+  "lastEvaluated": "2026-05-26T00:00:00Z",
+  "useCases": [
+    { "name": "Single-line text capture",     "supported": true,  "notes": "type='text'; default" },
+    { "name": "Email / URL / phone / number", "supported": true,  "notes": "uses native types for keyboard hints + validation" },
+    { "name": "Password entry",               "supported": true,  "notes": "type='password'; reveal toggle deferred to FormField host" },
+    { "name": "Search box",                   "supported": true,  "notes": "type='search'; pair with icon adornment via FormField" },
+    { "name": "Multi-line text capture",      "supported": true,  "notes": "textarea.input — same class, resize: vertical" },
+    { "name": "Disabled / read-only display", "supported": true,  "notes": "both supported with distinct styling" },
+    { "name": "Validation error indication",  "supported": true,  "notes": "aria-invalid='true' switches border + focus halo" },
+    { "name": "Prefix / suffix adornment",    "supported": false, "notes": "needs an InputGroup molecule (planned)" },
+    { "name": "Autocomplete dropdown",        "supported": false, "notes": "needs Combobox organism (planned)" },
+    { "name": "Masked input (phone, card)",   "supported": false, "notes": "needs MaskedInput variant (planned)" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 4, "note": "supports aria-invalid + disabled; relies on FormField for label + error text — documented" },
+    "composability":   { "score": 4, "note": "verified standalone; full pattern requires FormField host (now in this PR)" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard all present" },
+    "previewCoverage": { "score": 5, "note": "sizes × states × types × textarea × inline all visible" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 9,
+  "compositeScore": 8,
+  "band": "Stable"
+}

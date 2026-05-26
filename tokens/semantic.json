@@ -51,5 +51,12 @@
     "body":  { "$value": "{fontSize.base}", "$type": "dimension" },
     "label": { "$value": "{fontSize.sm}",   "$type": "dimension" },
     "title": { "$value": "{fontSize.xl}",   "$type": "dimension" }
+  },
+  "focusRing": {
+    "width":     { "$value": "{borderWidth.thin}",  "$type": "dimension" },
+    "offset":    { "$value": "{space.1}",           "$type": "dimension" },
+    "haloWidth": { "$value": "{borderWidth.thick}", "$type": "dimension" },
+    "haloColor": { "$value": "{color.blue.100}",    "$type": "color" },
+    "haloColorError": { "$value": "{color.red.100}", "$type": "color" }
   }
 }

@@ -53,8 +53,9 @@ Also diff `reports/scan-latest.json` vs. yesterday's scan to capture:
 
 ## Step 3 — Publish
 
-1. **Google Drive**: create or update the doc `Design System Changelog · YYYY-MM` in the configured folder (id in `.agent-config.json`). Append today's section to the top.
-   - Use `mcp__Google-Drive__create_file` for the first day of a month, `mcp__Google-Drive__copy_file` or update content thereafter.
+1. **Google Drive**: append today's section to `currentMonthChangelogDocId` (in `.agent-config.json`).
+   - On the **first day of a new month**: create a fresh Doc titled `Design System Changelog · YYYY-MM` via `mcp__Google-Drive__create_file`, update `currentMonthChangelogDocId` + `currentMonth` in the config, commit the config change alongside today's local mirror.
+   - On every other day: read the existing Doc, append the dated section to the top (newest first), and re-write.
 2. **Local mirror**: write to `reports/daily/YYYY-MM-DD.md` and commit.
 
 ## Hard rules

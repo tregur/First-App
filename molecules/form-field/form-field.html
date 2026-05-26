@@ -1,0 +1,20 @@
+<!--
+  FormField molecule — composes Label + Input + helper/error text.
+  Wires aria-describedby so screen readers announce the helper/error
+  alongside the input value. Mirrors Radix Form / GitHub Primer patterns.
+-->
+<div class="form-field">
+  <label class="form-field__label" for="email">
+    Email
+    <span class="form-field__required" aria-hidden="true">*</span>
+  </label>
+  <input
+    class="input input--md"
+    id="email"
+    name="email"
+    type="email"
+    aria-describedby="email-helper"
+    required
+  />
+  <p class="form-field__helper" id="email-helper">We'll only use this to send sign-in links.</p>
+</div>

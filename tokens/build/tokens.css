@@ -72,6 +72,9 @@
   --shadow-sm: 0 1px 2px rgba(15,23,42,0.06);
   --shadow-md: 0 4px 12px rgba(15,23,42,0.08);
   --shadow-lg: 0 12px 32px rgba(15,23,42,0.12);
+  --borderWidth-hairline: 1px;
+  --borderWidth-thin: 2px;
+  --borderWidth-thick: 3px;
   /* ---- semantic ---- */
   --color-bg-canvas: #ffffff;
   --color-bg-surface: #f8fafc;
@@ -104,6 +107,11 @@
   --type-body: 16px;
   --type-label: 14px;
   --type-title: 20px;
+  --focusRing-width: 2px;
+  --focusRing-offset: 2px;
+  --focusRing-haloWidth: 3px;
+  --focusRing-haloColor: #dbeafe;
+  --focusRing-haloColorError: #fee2e2;
   /* ---- component ---- */
   --button-radius: 8px;
   --button-fontWeight: 600;
@@ -133,4 +141,40 @@
   --button-danger-bgHover: #b91c1c;
   --button-danger-bgActive: #b91c1c;
   --button-danger-fg: #ffffff;
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 20px;
+  --icon-size-xl: 30px;
+  --icon-color-default: currentColor;
+  --icon-color-muted: #475569;
+  --icon-color-subtle: #64748b;
+  --icon-color-danger: #b91c1c;
+  --icon-color-success: #15803d;
+  --input-radius: 8px;
+  --input-fontFamily: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --input-bg: #ffffff;
+  --input-bgDisabled: #f1f5f9;
+  --input-fg: #0f172a;
+  --input-placeholder: #64748b;
+  --input-border-default: #e2e8f0;
+  --input-border-hover: #cbd5e1;
+  --input-border-focus: #3b82f6;
+  --input-border-error: #b91c1c;
+  --input-paddingX-sm: 8px;
+  --input-paddingX-md: 12px;
+  --input-paddingX-lg: 16px;
+  --input-paddingY-sm: 4px;
+  --input-paddingY-md: 8px;
+  --input-paddingY-lg: 12px;
+  --input-fontSize-sm: 14px;
+  --input-fontSize-md: 16px;
+  --input-fontSize-lg: 18px;
+  --formField-gap: 4px;
+  --formField-labelColor: #0f172a;
+  --formField-labelSize: 14px;
+  --formField-labelWeight: 500;
+  --formField-helperColor: #475569;
+  --formField-helperSize: 12px;
+  --formField-errorColor: #b91c1c;
+  --formField-requiredColor: #b91c1c;
 }

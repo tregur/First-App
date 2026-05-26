@@ -1,0 +1,38 @@
+/* Icon atom. Token-only. Sizes set the inline em-box; SVGs use 1em × 1em. */
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  color: var(--icon-color-default);
+}
+
+.icon svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+/* Sizes — set font-size; the inner SVG sizes off currentColor + 1em. */
+.icon--sm { font-size: var(--icon-size-sm); }
+.icon--md { font-size: var(--icon-size-md); }
+.icon--lg { font-size: var(--icon-size-lg); }
+.icon--xl { font-size: var(--icon-size-xl); }
+
+/* Tone modifiers — override currentColor when the icon should diverge from text. */
+.icon--muted   { color: var(--icon-color-muted); }
+.icon--subtle  { color: var(--icon-color-subtle); }
+.icon--danger  { color: var(--icon-color-danger); }
+.icon--success { color: var(--icon-color-success); }
+
+/* Spin utility for loading icons. */
+.icon--spin svg {
+  animation: icon-spin var(--motion-duration-slow) linear infinite;
+}
+@keyframes icon-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon--spin svg { animation-duration: 0ms; }
+}

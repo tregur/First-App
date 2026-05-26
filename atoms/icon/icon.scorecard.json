@@ -1,0 +1,25 @@
+{
+  "component": "atoms/icon",
+  "lastEvaluated": "2026-05-26T00:00:00Z",
+  "useCases": [
+    { "name": "Decorative icon next to text",      "supported": true,  "notes": "aria-hidden='true', inherits currentColor" },
+    { "name": "Meaningful standalone icon",        "supported": true,  "notes": "role='img' + aria-label required" },
+    { "name": "Status indicator (danger/success)", "supported": true,  "notes": "icon--danger / icon--success tone modifiers" },
+    { "name": "Inline within copy",                "supported": true,  "notes": "1em sizing scales with surrounding text" },
+    { "name": "Loading / spinning state",          "supported": true,  "notes": "icon--spin honours prefers-reduced-motion" },
+    { "name": "Toolbar / button icon slot",        "supported": true,  "notes": "size sm matches button sm; flex-shrink: 0" },
+    { "name": "Bitmap / multicolor icon",          "supported": false, "notes": "currentColor-only; multicolor needs a separate Sprite atom" },
+    { "name": "Animated micro-interaction",        "supported": false, "notes": "only spin is supported; complex motion belongs to its own component" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 5, "note": "decorative vs. meaningful contract documented and reflected in markup" },
+    "composability":   { "score": 4, "note": "verified inline / standalone / in buttons; menu + tab host coverage pending those components" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard all present" },
+    "previewCoverage": { "score": 5, "note": "sizes × tones × spin × meaningful × inline all visible" }
+  },
+  "useCaseScore": 8,
+  "qualityScore": 10,
+  "compositeScore": 9,
+  "band": "Flagship"
+}
