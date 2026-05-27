@@ -1,0 +1,27 @@
+{
+  "component": "molecules/form-field",
+  "lastEvaluated": "2026-05-27T07:00:00Z",
+  "useCases": [
+    { "name": "Labeled text field (default)",             "supported": true,  "notes": "label + input vertical stack" },
+    { "name": "Labeled field with helper text",           "supported": true,  "notes": "helper paragraph wired via aria-describedby" },
+    { "name": "Required field with asterisk",             "supported": true,  "notes": "aria-hidden asterisk; native required carries semantics" },
+    { "name": "Validation error with described-by message","supported": true,  "notes": "aria-invalid + .form-field__error" },
+    { "name": "Disabled field",                            "supported": true,  "notes": "native disabled propagates to input styling" },
+    { "name": "Textarea host",                             "supported": true,  "notes": "same molecule, textarea.input child" },
+    { "name": "Inline layout (label beside input)",        "supported": true,  "notes": ".form-field--inline" },
+    { "name": "Select / dropdown host",                    "supported": false, "notes": "waiting on Select atom" },
+    { "name": "Checkbox / Radio host",                     "supported": false, "notes": "label layout differs — needs ChoiceField molecule" },
+    { "name": "Side-by-side field group (first/last name)","supported": false, "notes": "needs FieldGroup molecule" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 5, "note": "label/for + aria-describedby + aria-invalid contracts documented and demonstrated" },
+    "composability":   { "score": 4, "note": "hosts Input and textarea today; Select/Choice hosts pending" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard all current" },
+    "previewCoverage": { "score": 5, "note": "default + helper + required + error + disabled + textarea + inline all in preview" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 10,
+  "compositeScore": 8,
+  "band": "Stable"
+}

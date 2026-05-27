@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FormField — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="../../atoms/input/input.css" />
+  <link rel="stylesheet" href="./form-field.css" />
+  <style>
+    body {
+      font-family: var(--fontFamily-sans);
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-default);
+      margin: 0;
+      padding: var(--space-7);
+      max-width: 560px;
+    }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .stack > * + * { margin-top: var(--space-6); }
+  </style>
+</head>
+<body>
+  <h1>FormField</h1>
+
+  <div class="stack">
+
+    <h2>Default</h2>
+    <div class="form-field">
+      <label class="form-field__label" for="ff-name">Display name</label>
+      <input class="input input--md" id="ff-name" />
+    </div>
+
+    <h2>With helper text</h2>
+    <div class="form-field">
+      <label class="form-field__label" for="ff-handle">Handle</label>
+      <input class="input input--md" id="ff-handle" aria-describedby="ff-handle-help" />
+      <p class="form-field__helper" id="ff-handle-help">Letters, numbers, and underscores only.</p>
+    </div>
+
+    <h2>Required</h2>
+    <div class="form-field">
+      <label class="form-field__label" for="ff-email">
+        Email <span class="form-field__required" aria-hidden="true">*</span>
+      </label>
+      <input class="input input--md" id="ff-email" type="email" required />
+    </div>
+
+    <h2>Error state</h2>
+    <div class="form-field">
+      <label class="form-field__label" for="ff-bad">Email</label>
+      <input class="input input--md" id="ff-bad" type="email" value="not-an-email" aria-invalid="true" aria-describedby="ff-bad-err" />
+      <p class="form-field__error" id="ff-bad-err">Enter a valid email address (e.g. you@example.com).</p>
+    </div>
+
+    <h2>Disabled</h2>
+    <div class="form-field">
+      <label class="form-field__label" for="ff-locked">Account ID</label>
+      <input class="input input--md" id="ff-locked" value="acct_01H8Z2QJ" disabled />
+    </div>
+
+    <h2>Textarea host</h2>
+    <div class="form-field">
+      <label class="form-field__label" for="ff-bio">Bio</label>
+      <textarea class="input input--md" id="ff-bio" rows="4" aria-describedby="ff-bio-help"></textarea>
+      <p class="form-field__helper" id="ff-bio-help">A short description shown on your public profile.</p>
+    </div>
+
+    <h2>Inline layout</h2>
+    <div class="form-field form-field--inline">
+      <label class="form-field__label" for="ff-pin">PIN</label>
+      <input class="input input--md input--inline" id="ff-pin" inputmode="numeric" maxlength="6" />
+    </div>
+
+  </div>
+</body>
+</html>

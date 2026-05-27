@@ -1,0 +1,46 @@
+/* FormField molecule. Composes label + input + helper/error.
+   Imports nothing — pages load atoms/input/input.css alongside this file. */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--formField-gap);
+}
+
+.form-field__label {
+  font-family: var(--fontFamily-sans);
+  font-size: var(--formField-labelSize);
+  font-weight: var(--formField-labelWeight);
+  color: var(--formField-labelColor);
+  line-height: var(--lineHeight-tight);
+}
+
+.form-field__required {
+  color: var(--formField-requiredColor);
+  margin-left: var(--space-1);
+}
+
+.form-field__helper {
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  font-size: var(--formField-helperSize);
+  color: var(--formField-helperColor);
+  line-height: var(--lineHeight-normal);
+}
+
+.form-field__error {
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  font-size: var(--formField-errorSize);
+  color: var(--formField-errorColor);
+  line-height: var(--lineHeight-normal);
+}
+
+/* Inline layout — label sits to the left of the control (dense forms). */
+.form-field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--formField-gapInline);
+}
+.form-field--inline .form-field__label { flex: none; }
+.form-field--inline .input { flex: 1; }

@@ -1,0 +1,13 @@
+<!--
+  FormField molecule — Label + Input + helper / error text wired with the
+  correct ARIA so the input always announces its name and its helper /
+  error to assistive tech. See README.md for the full contract.
+-->
+<div class="form-field">
+  <label class="form-field__label" for="email">
+    Email
+    <span class="form-field__required" aria-hidden="true">*</span>
+  </label>
+  <input class="input input--md" id="email" type="email" required aria-describedby="email-helper" />
+  <p class="form-field__helper" id="email-helper">We'll never share your email.</p>
+</div>

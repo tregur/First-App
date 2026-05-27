@@ -1,0 +1,73 @@
+/* Input atom. Token-only styling — no raw values permitted.
+   Class applies to <input type="text|email|url|number|tel|search|password">
+   and to <textarea>. Adornments (prefix / suffix) are the InputGroup molecule's job. */
+
+.input {
+  display: block;
+  width: 100%;
+  font-family: var(--input-fontFamily);
+  font-size: var(--input-fontSize-md);
+  line-height: var(--lineHeight-normal);
+  color: var(--input-fg);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  padding: var(--input-paddingY-md) var(--input-paddingX-md);
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow   var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Sizes */
+.input--sm { font-size: var(--input-fontSize-sm); padding: var(--input-paddingY-sm) var(--input-paddingX-sm); }
+.input--md { font-size: var(--input-fontSize-md); padding: var(--input-paddingY-md) var(--input-paddingX-md); }
+.input--lg { font-size: var(--input-fontSize-lg); padding: var(--input-paddingY-lg) var(--input-paddingX-lg); }
+
+/* Inline width (override the full-width default) */
+.input--inline { width: auto; }
+
+.input::placeholder { color: var(--input-placeholder); opacity: 1; }
+
+/* Hover */
+.input:hover { border-color: var(--input-borderHover); }
+
+/* Focus (keyboard or pointer — input focus is always meaningful) */
+.input:focus,
+.input:focus-visible {
+  outline: 2px solid var(--input-borderFocus);
+  outline-offset: 1px;
+  border-color: var(--input-borderFocus);
+}
+
+/* Error */
+.input[aria-invalid="true"] {
+  border-color: var(--input-borderInvalid);
+}
+.input[aria-invalid="true"]:focus,
+.input[aria-invalid="true"]:focus-visible {
+  outline-color: var(--input-borderInvalid);
+  border-color: var(--input-borderInvalid);
+}
+
+/* Non-interactive states */
+.input:disabled,
+.input[aria-disabled="true"] {
+  background: var(--input-bgDisabled);
+  color: var(--input-fgDisabled);
+  cursor: not-allowed;
+}
+
+.input[readonly] {
+  background: var(--input-bgDisabled);
+}
+
+/* Textarea — same class, just allow vertical resize */
+textarea.input {
+  min-height: var(--space-9);
+  resize: vertical;
+  line-height: var(--lineHeight-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input { transition: none; }
+}

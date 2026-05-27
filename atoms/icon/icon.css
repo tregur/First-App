@@ -1,0 +1,43 @@
+/* Icon atom. Token-only styling — no raw values permitted. */
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: var(--icon-size-md);
+  color: var(--icon-color-default);
+  line-height: 1;
+}
+
+.icon svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+/* Sizes — set font-size so the 1em × 1em SVG scales with it. */
+.icon--sm { font-size: var(--icon-size-sm); }
+.icon--md { font-size: var(--icon-size-md); }
+.icon--lg { font-size: var(--icon-size-lg); }
+.icon--xl { font-size: var(--icon-size-xl); }
+
+/* Tones */
+.icon--muted   { color: var(--icon-color-muted); }
+.icon--subtle  { color: var(--icon-color-subtle); }
+.icon--danger  { color: var(--icon-color-danger); }
+.icon--success { color: var(--icon-color-success); }
+
+/* Spinner */
+.icon--spin svg {
+  animation: icon-spin var(--motion-duration-slow) linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes icon-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon--spin svg { animation-duration: 0ms; }
+}
