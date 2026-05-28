@@ -1,0 +1,14 @@
+<!--
+  Input atom — the bare text control. Token-only styling.
+
+  IMPORTANT: an Input is never shipped naked in product UI. It must be paired
+  with a programmatic label. That pairing is the job of the FormField molecule
+  (molecules/form-field). This atom owns appearance + states only:
+    · default / hover / focus
+    · invalid  → set aria-invalid="true" (the atom restyles itself)
+    · disabled → use the disabled attribute (not just CSS)
+
+  The .input class is element-agnostic: apply it to <input>, <textarea>, or
+  <select> for a consistent control surface.
+-->
+<input class="input input--md" type="text" placeholder="you@example.com" />

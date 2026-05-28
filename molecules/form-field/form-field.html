@@ -1,0 +1,22 @@
+<!--
+  FormField molecule — a Label atom + Input atom + helper/error text, bonded
+  into the smallest reusable form unit. This is Brad Frost composition: the
+  molecule wires the parts together (label↔control via for/id, control↔message
+  via aria-describedby) but borrows each atom's own styling. It does NOT restyle
+  the input internals — the Input atom owns its invalid/disabled appearance.
+
+  Required wiring:
+    · <label for="X">  ↔  <input id="X">
+    · aria-describedby on the control points at the help OR error element id
+    · invalid: set aria-invalid="true" on the control AND render .field__error
+      with role="alert" so the message is announced
+-->
+<div class="field">
+  <label class="field__label" for="ff-email">
+    Email address
+    <span class="field__required" aria-hidden="true">*</span>
+  </label>
+  <input class="input input--md" id="ff-email" type="email" required
+         placeholder="you@example.com" aria-describedby="ff-email-help" />
+  <p class="field__help" id="ff-email-help">We'll only use this to send receipts.</p>
+</div>

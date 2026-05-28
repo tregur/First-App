@@ -1,14 +1,28 @@
 {
-  "$comment": "Fill these IDs in once. The agent reads this file to know where to write Notion pages and Google Docs.",
+  "$comment": "Live integration IDs, adopted from the established workspace resources prior sessions created (reused, not duplicated). The agent reads this file to know where to sync Notion pages and the Google Doc changelog.",
+  "$branchNote": "As of 2026-05-28 the repo has 5 parallel session branches and no canonical main. External writes are deferred until a canonical branch is chosen — see reports/nightly/2026-05-28.md, finding #1.",
   "notion": {
-    "designSystemRootPageId": null,
-    "inspirationDatabaseId": null
+    "designSystemRootPageId": "36c0aa61-6250-81e5-804c-c4b572ca9102",
+    "designSystemRootPageUrl": "https://www.notion.so/36c0aa61625081e5804cc4b572ca9102",
+    "inspirationLogPageId": "36c0aa61-6250-8176-9f19-f18fd9bb44fd",
+    "reportsRootPageId": null,
+    "componentPages": {
+      "atoms/button":         "36c0aa61-6250-8182-b08e-ddc9b9812a98",
+      "atoms/icon":           "36c0aa61-6250-81af-8e04-caaf61995f5b",
+      "atoms/input":          "36c0aa61-6250-817f-9241-c723c0911279",
+      "molecules/form-field": "36c0aa61-6250-811c-8f83-ffe5565e28fa"
+    }
   },
   "googleDrive": {
-    "changelogFolderId": null
+    "changelogFolderId": null,
+    "currentMonthChangelogDocId": "1lfp95GRreLKvBu96sPI7DAXjyjZCDmVOj3_55qL8uvg",
+    "currentMonth": "2026-05",
+    "$note": "Single monthly Doc, dated sections appended to the top. Lives in Drive root until a folder is set."
   },
   "email": {
-    "morningReportRecipient": "tom.regur@gmail.com"
+    "morningReportRecipient": "tom.regur@gmail.com",
+    "deliveryMethod": "draft",
+    "$note": "Gmail MCP supports create_draft only. The agent leaves a draft; the user clicks Send."
   },
   "timezone": "America/New_York",
   "schedules": {

@@ -1,0 +1,28 @@
+/* Icon atom. Sized by tokens, colored by currentColor so it adapts to
+   whatever context places it. Token-only styling — no raw values. */
+
+.icon {
+  display: inline-block;
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-strokeWidth);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sizes */
+.icon--sm { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.icon--md { width: var(--icon-size-md); height: var(--icon-size-md); }
+.icon--lg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+
+/* Standalone color modifiers. Omit these to inherit the surrounding text color
+   (the default, and the right choice when an icon sits beside a label). */
+.icon--muted   { color: var(--color-fg-muted); }
+.icon--subtle  { color: var(--color-fg-subtle); }
+.icon--success { color: var(--color-status-success); }
+.icon--warning { color: var(--color-status-warning); }
+.icon--danger  { color: var(--color-status-danger); }

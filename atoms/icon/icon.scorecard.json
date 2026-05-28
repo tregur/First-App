@@ -1,0 +1,26 @@
+{
+  "component": "atoms/icon",
+  "lastEvaluated": "2026-05-28T02:00:00Z",
+  "useCases": [
+    { "name": "Leading icon beside a text label",   "supported": true,  "notes": "currentColor keeps icon + text in agreement" },
+    { "name": "Status indicator with text",         "supported": true,  "notes": "success/warning/danger color modifiers" },
+    { "name": "Size to match adjacent text",         "supported": true,  "notes": "sm/md/lg map to space scale" },
+    { "name": "Legible on inverse / dark surfaces",  "supported": true,  "notes": "inherits onInverse via currentColor" },
+    { "name": "Decorative icon hidden from AT",      "supported": true,  "notes": "aria-hidden + focusable=false documented" },
+    { "name": "Meaningful icon with accessible name","supported": true,  "notes": "role=img + aria-label pattern documented" },
+    { "name": "Icon-only interactive control",       "supported": false, "notes": "needs IconButton atom for hit target + focus ring" },
+    { "name": "Managed/searchable icon set",         "supported": false, "notes": "paths are inlined; no sprite or registry yet" },
+    { "name": "RTL auto-flip for directional icons", "supported": false, "notes": "no logical-direction handling yet" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values; size + stroke from tokens, color via currentColor" },
+    "accessibility":   { "score": 5, "note": "decorative vs meaningful contract documented; no color-only meaning" },
+    "composability":   { "score": 4, "note": "verified in button/field/inverse contexts; interactive wrapper still pending" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard present and current" },
+    "previewCoverage": { "score": 4, "note": "sizes/colors/inherit/inverse shown; no interactive or RTL-flip example yet" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 9,
+  "compositeScore": 8,
+  "band": "Stable"
+}

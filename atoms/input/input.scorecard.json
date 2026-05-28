@@ -1,0 +1,26 @@
+{
+  "component": "atoms/input",
+  "lastEvaluated": "2026-05-28T02:00:00Z",
+  "useCases": [
+    { "name": "Capture a single line of text",      "supported": true,  "notes": "default control surface" },
+    { "name": "Typed inputs (email/password/number/date/search)", "supported": true, "notes": "class is type-agnostic" },
+    { "name": "Multi-line text via textarea",        "supported": true,  "notes": "textarea.input resizes vertically" },
+    { "name": "Communicate an invalid value",        "supported": true,  "notes": "aria-invalid restyles border + ring" },
+    { "name": "Disabled / non-editable control",     "supported": true,  "notes": "real disabled attribute; keyboard skips it" },
+    { "name": "Size to surrounding UI density",      "supported": true,  "notes": "sm/md/lg" },
+    { "name": "Leading/trailing adornment (icon, prefix, clear)", "supported": false, "notes": "no adornment slot yet — top follow-on" },
+    { "name": "Distinct read-only state",            "supported": false, "notes": "readonly currently looks like disabled" },
+    { "name": "Success / valid confirmation state",  "supported": false, "notes": "no positive validation styling yet" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 5, "note": "aria-invalid (not color-only), real disabled, visible focus ring, reduced-motion" },
+    "composability":   { "score": 4, "note": "proven inside FormField; SearchBar / adornment hosts not yet built" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard present and current" },
+    "previewCoverage": { "score": 4, "note": "states/sizes/types/textarea shown; readonly + adornment states absent (don't exist yet)" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 9,
+  "compositeScore": 8,
+  "band": "Stable"
+}

@@ -1,0 +1,26 @@
+{
+  "component": "molecules/form-field",
+  "lastEvaluated": "2026-05-28T02:00:00Z",
+  "useCases": [
+    { "name": "Labelled text field (for/id wired)",     "supported": true,  "notes": "clicking label focuses control" },
+    { "name": "Helper / description text",               "supported": true,  "notes": "linked via aria-describedby" },
+    { "name": "Inline validation error",                 "supported": true,  "notes": "role=alert; helper auto-hides via :has()" },
+    { "name": "Required-field affordance",               "supported": true,  "notes": "decorative marker + required attribute" },
+    { "name": "Wrap any control (input/select/textarea)","supported": true,  "notes": "borrows the Input atom surface" },
+    { "name": "Propagate invalid state to the control",  "supported": true,  "notes": "aria-invalid on control; atom restyles itself" },
+    { "name": "Group of controls under one legend",      "supported": false, "notes": "needs fieldset/legend variant" },
+    { "name": "Success / valid confirmation message",    "supported": false, "notes": "only error state exists today" },
+    { "name": "Character counter / live remaining",      "supported": false, "notes": "no live-count affordance" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 5, "note": "label assoc, aria-describedby, role=alert, no color-only error" },
+    "composability":   { "score": 4, "note": "cleanly composes Input + Icon atoms; not yet hosted inside a larger form organism" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard present; composition contract documented" },
+    "previewCoverage": { "score": 4, "note": "standard/required/invalid/disabled + a small form shown; group + success states absent (don't exist yet)" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 9,
+  "compositeScore": 8,
+  "band": "Stable"
+}

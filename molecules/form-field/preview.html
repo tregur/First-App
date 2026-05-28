@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FormField — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <!-- Composition: the molecule borrows the Input atom's CSS, then adds its own layout. -->
+  <link rel="stylesheet" href="../../atoms/input/input.css" />
+  <link rel="stylesheet" href="../../atoms/icon/icon.css" />
+  <link rel="stylesheet" href="./form-field.css" />
+  <style>
+    body {
+      font-family: var(--fontFamily-sans);
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-default);
+      margin: 0;
+      padding: var(--space-7);
+    }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    form, .stack { display: flex; flex-direction: column; gap: var(--space-6); max-width: 380px; }
+  </style>
+</head>
+<body>
+  <h1>FormField</h1>
+
+  <h2>Standard (label + helper)</h2>
+  <div class="stack">
+    <div class="field">
+      <label class="field__label" for="p-email">Email address</label>
+      <input class="input input--md" id="p-email" type="email" placeholder="you@example.com" aria-describedby="p-email-help" />
+      <p class="field__help" id="p-email-help">We'll only use this to send receipts.</p>
+    </div>
+  </div>
+
+  <h2>Required</h2>
+  <div class="stack">
+    <div class="field">
+      <label class="field__label" for="p-name">Full name <span class="field__required" aria-hidden="true">*</span></label>
+      <input class="input input--md" id="p-name" type="text" required placeholder="Ada Lovelace" />
+    </div>
+  </div>
+
+  <h2>Invalid (error announced, helper hidden)</h2>
+  <div class="stack">
+    <div class="field">
+      <label class="field__label" for="p-pw">Password</label>
+      <input class="input input--md" id="p-pw" type="password" value="short" aria-invalid="true" aria-describedby="p-pw-help p-pw-error" />
+      <p class="field__help" id="p-pw-help">Use 12+ characters.</p>
+      <p class="field__error" id="p-pw-error" role="alert">
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+        Password must be at least 12 characters.
+      </p>
+    </div>
+  </div>
+
+  <h2>Disabled control</h2>
+  <div class="stack">
+    <div class="field">
+      <label class="field__label" for="p-acct">Account ID</label>
+      <input class="input input--md" id="p-acct" type="text" value="acct_18Rg…" disabled aria-describedby="p-acct-help" />
+      <p class="field__help" id="p-acct-help">Assigned automatically. Cannot be changed.</p>
+    </div>
+  </div>
+
+  <h2>A small form (composition)</h2>
+  <form onsubmit="return false">
+    <div class="field">
+      <label class="field__label" for="f-email">Work email <span class="field__required" aria-hidden="true">*</span></label>
+      <input class="input input--md" id="f-email" type="email" required placeholder="you@company.com" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="f-role">Role</label>
+      <select class="input input--md" id="f-role">
+        <option>Designer</option><option>Engineer</option><option>PM</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="f-notes">Notes</label>
+      <textarea class="input input--md" id="f-notes" rows="3" placeholder="Anything we should know?"></textarea>
+    </div>
+  </form>
+</body>
+</html>

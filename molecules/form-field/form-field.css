@@ -1,0 +1,41 @@
+/* FormField molecule. Lays out label + control + message. Token-only styling.
+   The control's own appearance comes from the Input atom (atoms/input/input.css);
+   this file never reaches into the control's internals. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-gap);
+}
+
+.field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--fontFamily-sans);
+  font-size: var(--field-labelSize);
+  font-weight: var(--field-labelWeight);
+  color: var(--field-labelColor);
+}
+
+.field__required { color: var(--field-requiredColor); }
+
+.field__help,
+.field__error {
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  font-size: var(--field-helpSize);
+  line-height: var(--lineHeight-normal);
+}
+
+.field__help  { color: var(--field-helpColor); }
+
+.field__error {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--field-errorColor);
+}
+
+/* When the field is invalid, hide the helper so only the error is announced. */
+.field:has(.input[aria-invalid="true"]) .field__help { display: none; }

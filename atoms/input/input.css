@@ -1,0 +1,54 @@
+/* Input atom. Token-only styling — no raw values. The control owns its own
+   appearance and states; labelling is the FormField molecule's job. */
+
+.input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  font-size: var(--input-fontSize-md);
+  line-height: var(--lineHeight-normal);
+  color: var(--input-fg);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  padding: var(--input-paddingY-md) var(--input-paddingX-md);
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow   var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.input::placeholder { color: var(--input-placeholder); opacity: 1; }
+
+.input:hover { border-color: var(--input-borderHover); }
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--input-borderFocus);
+  box-shadow: var(--input-focusRing);
+}
+
+/* Sizes */
+.input--sm { font-size: var(--input-fontSize-sm); padding: var(--input-paddingY-sm) var(--input-paddingX-sm); }
+.input--md { font-size: var(--input-fontSize-md); padding: var(--input-paddingY-md) var(--input-paddingX-md); }
+.input--lg { font-size: var(--input-fontSize-lg); padding: var(--input-paddingY-lg) var(--input-paddingX-lg); }
+
+/* Invalid — the atom restyles itself when aria-invalid is set. */
+.input[aria-invalid="true"] { border-color: var(--input-borderInvalid); }
+.input[aria-invalid="true"]:focus-visible { box-shadow: var(--input-focusRingInvalid); }
+
+/* Disabled — drive from the disabled attribute so keyboard users skip it. */
+.input:disabled,
+.input[aria-disabled="true"] {
+  background: var(--input-disabledBg);
+  color: var(--input-disabledFg);
+  cursor: not-allowed;
+}
+
+/* Textarea using the same class resizes vertically only. */
+textarea.input { resize: vertical; min-height: var(--space-9); }
+
+@media (prefers-reduced-motion: reduce) {
+  .input { transition: none; }
+}

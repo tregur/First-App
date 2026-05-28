@@ -42,5 +42,55 @@
       "bgActive": { "$value": "{color.red.700}", "$type": "color" },
       "fg":       { "$value": "{color.fg.onAccent}", "$type": "color" }
     }
+  },
+
+  "icon": {
+    "strokeWidth": { "$value": "2", "$type": "number" },
+    "size": {
+      "sm": { "$value": "{space.5}", "$type": "dimension" },
+      "md": { "$value": "{space.6}", "$type": "dimension" },
+      "lg": { "$value": "{space.7}", "$type": "dimension" }
+    }
+  },
+
+  "input": {
+    "bg":            { "$value": "{color.bg.raised}",    "$type": "color" },
+    "fg":            { "$value": "{color.fg.default}",   "$type": "color" },
+    "placeholder":   { "$value": "{color.fg.subtle}",   "$type": "color" },
+    "border":        { "$value": "{color.border.strong}", "$type": "color" },
+    "borderHover":   { "$value": "{color.neutral.400}", "$type": "color" },
+    "borderFocus":   { "$value": "{color.border.focus}", "$type": "color" },
+    "borderInvalid": { "$value": "{color.status.danger}", "$type": "color" },
+    "disabledBg":    { "$value": "{color.bg.subtle}",   "$type": "color" },
+    "disabledFg":    { "$value": "{color.fg.subtle}",   "$type": "color" },
+    "radius":        { "$value": "{radius.control}",    "$type": "dimension" },
+    "focusRing":        { "$value": "0 0 0 3px {color.blue.100}", "$type": "shadow" },
+    "focusRingInvalid": { "$value": "0 0 0 3px {color.red.100}",  "$type": "shadow" },
+    "fontSize": {
+      "sm": { "$value": "{fontSize.sm}",   "$type": "dimension" },
+      "md": { "$value": "{fontSize.base}", "$type": "dimension" },
+      "lg": { "$value": "{fontSize.lg}",   "$type": "dimension" }
+    },
+    "paddingX": {
+      "sm": { "$value": "{space.3}", "$type": "dimension" },
+      "md": { "$value": "{space.4}", "$type": "dimension" },
+      "lg": { "$value": "{space.5}", "$type": "dimension" }
+    },
+    "paddingY": {
+      "sm": { "$value": "{space.2}", "$type": "dimension" },
+      "md": { "$value": "{space.3}", "$type": "dimension" },
+      "lg": { "$value": "{space.4}", "$type": "dimension" }
+    }
+  },
+
+  "field": {
+    "gap":         { "$value": "{space.3}",          "$type": "dimension" },
+    "labelColor":  { "$value": "{color.fg.default}", "$type": "color" },
+    "labelWeight": { "$value": "{fontWeight.medium}", "$type": "fontWeight" },
+    "labelSize":   { "$value": "{fontSize.sm}",      "$type": "dimension" },
+    "helpColor":   { "$value": "{color.fg.muted}",   "$type": "color" },
+    "helpSize":    { "$value": "{fontSize.sm}",      "$type": "dimension" },
+    "errorColor":  { "$value": "{color.status.danger}", "$type": "color" },
+    "requiredColor": { "$value": "{color.status.danger}", "$type": "color" }
   }
 }
