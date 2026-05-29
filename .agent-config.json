@@ -1,11 +1,15 @@
 {
-  "$comment": "Fill these IDs in once. The agent reads this file to know where to write Notion pages and Google Docs.",
+  "$comment": "Destinations the scheduled agent writes to. IDs filled in 2026-05-29 from the live Notion/Drive workspace. The repo is the source of truth; these mirror it.",
   "notion": {
-    "designSystemRootPageId": null,
-    "inspirationDatabaseId": null
+    "designSystemRootPageId": "36e0aa61-6250-8128-a61b-c99f9bbe48a5",
+    "componentsDatabaseId": "28f98753-0c8f-4d3c-8481-e197754992ca",
+    "componentsDataSourceId": "e7fd5574-69f4-48b8-aadc-2a84893ff8a1",
+    "inspirationDatabaseId": "e9ed79d8-f7b4-4a56-8ca3-808f9046309b",
+    "inspirationDataSourceId": "a1002563-bdd8-43d1-bf0a-ae4cd06a0d8a"
   },
   "googleDrive": {
-    "changelogFolderId": null
+    "changelogFolderId": "1vbMShEfRgc3EhjsWdyCRlvVMVkH0l7b-",
+    "monthlyChangelogDocId": "1lfp95GRreLKvBu96sPI7DAXjyjZCDmVOj3_55qL8uvg"
   },
   "email": {
     "morningReportRecipient": "tom.regur@gmail.com"
