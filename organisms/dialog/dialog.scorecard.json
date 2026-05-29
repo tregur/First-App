@@ -1,0 +1,27 @@
+{
+  "component": "organisms/dialog",
+  "lastEvaluated": "2026-05-29T12:00:00Z",
+  "inspiration": "Radix UI · Dialog (inspiration/log.md)",
+  "useCases": [
+    { "name": "Confirm a destructive action",       "supported": true,  "notes": "danger confirm pattern; returnValue distinguishes confirm/cancel" },
+    { "name": "Quick form without a route change",   "supported": true,  "notes": "form method='dialog' submits + closes" },
+    { "name": "Escape / backdrop / button dismiss",  "supported": true,  "notes": "Esc native; backdrop click wired; close button" },
+    { "name": "Focus trap + restore",                "supported": true,  "notes": "native <dialog> showModal handles both" },
+    { "name": "Inert background",                    "supported": true,  "notes": "native modal makes the rest inert" },
+    { "name": "Labelled + described for AT",         "supported": true,  "notes": "aria-labelledby + aria-describedby wired" },
+    { "name": "Non-modal / popover dialog",          "supported": false, "notes": "only modal (showModal); popover is a separate pattern" },
+    { "name": "Scrollable long content",             "supported": false, "notes": "no internal scroll region / sticky header-footer yet" },
+    { "name": "Multi-step (wizard) flow",            "supported": false, "notes": "single-pane only" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values; overlay alpha lives in tokens, not component CSS" },
+    "accessibility":   { "score": 5, "note": "platform focus trap, Esc, inert, top-layer; labelled/described; reduced-motion honored" },
+    "composability":   { "score": 5, "note": "composes Button + Icon atoms unchanged" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard present" },
+    "previewCoverage": { "score": 4, "note": "confirm + form shown and dismissable; long-scroll case not shown (gap)" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 10,
+  "compositeScore": 8,
+  "band": "Stable"
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Input — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="./input.css" />
+  <style>
+    body { font-family: var(--fontFamily-sans); background: var(--color-bg-canvas); color: var(--color-fg-default); margin: 0; padding: var(--space-7); }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .stack { display: flex; flex-direction: column; gap: var(--space-4); max-width: 360px; }
+    .group { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: var(--space-4); margin-bottom: var(--space-3); max-width: 460px; }
+    .label { font-size: var(--fontSize-sm); color: var(--color-fg-subtle); }
+  </style>
+</head>
+<body>
+  <h1>Input</h1>
+
+  <h2>Sizes</h2>
+  <div class="stack">
+    <input class="input input--sm" type="text" placeholder="Small" aria-label="Small" />
+    <input class="input input--md" type="text" placeholder="Medium (default)" aria-label="Medium" />
+    <input class="input input--lg" type="text" placeholder="Large" aria-label="Large" />
+  </div>
+
+  <h2>States</h2>
+  <div class="group"><span class="label">default</span><input class="input input--md" type="text" placeholder="you@example.com" aria-label="default" /></div>
+  <div class="group"><span class="label">filled</span><input class="input input--md" type="text" value="ada@analytical.engine" aria-label="filled" /></div>
+  <div class="group"><span class="label">focus</span><input class="input input--md" type="text" value="autofocus me" aria-label="focus" autofocus /></div>
+  <div class="group"><span class="label">invalid</span><input class="input input--md" type="text" value="not-an-email" aria-invalid="true" aria-label="invalid" /></div>
+  <div class="group"><span class="label">readonly</span><input class="input input--md" type="text" value="read only value" readonly aria-label="readonly" /></div>
+  <div class="group"><span class="label">disabled</span><input class="input input--md" type="text" value="disabled value" disabled aria-label="disabled" /></div>
+
+  <h2>Types</h2>
+  <div class="stack">
+    <input class="input input--md" type="email" placeholder="email" aria-label="email" />
+    <input class="input input--md" type="password" placeholder="password" aria-label="password" />
+    <input class="input input--md" type="number" placeholder="number" aria-label="number" />
+    <input class="input input--md" type="search" placeholder="search" aria-label="search" />
+  </div>
+
+  <h2>Multi-line (textarea)</h2>
+  <div class="stack">
+    <textarea class="input input--md" rows="3" placeholder="Tell us more…" aria-label="textarea"></textarea>
+  </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* FormField molecule. Token-only styling — no raw values permitted.
+   Layout + label/help/error typography only. The control is the Input atom,
+   styled by atoms/input/input.css (loaded alongside this file). */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--formField-gap);
+}
+
+.form-field__label {
+  font-family: var(--fontFamily-sans);
+  font-size: var(--formField-labelSize);
+  font-weight: var(--formField-labelWeight);
+  color: var(--formField-labelColor);
+}
+
+.form-field__required { color: var(--formField-requiredColor); }
+
+.form-field__help,
+.form-field__error {
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  font-size: var(--formField-helpSize);
+  line-height: var(--lineHeight-normal);
+}
+
+.form-field__help  { color: var(--formField-helpColor); }
+.form-field__error { color: var(--formField-errorColor); }
+
+/* Hide the help line when invalid is shown, and vice versa, is the host's job —
+   but if both render, the error takes visual precedence by order. */

@@ -1,0 +1,20 @@
+/* Icon atom. Token-only styling — no raw values permitted. */
+
+.icon {
+  display: inline-block;
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  stroke-width: var(--icon-stroke);
+  color: var(--icon-color-default);
+  vertical-align: middle;
+}
+
+/* Sizes */
+.icon--sm { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.icon--md { width: var(--icon-size-md); height: var(--icon-size-md); }
+.icon--lg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+
+/* Tone — defaults to currentColor of the host so icons inherit text color in buttons, links, etc. */
+.icon--inherit { color: inherit; }
+.icon--muted   { color: var(--icon-color-muted); }

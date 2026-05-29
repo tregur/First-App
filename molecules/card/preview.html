@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Card — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="../../atoms/badge/badge.css" />
+  <link rel="stylesheet" href="../../atoms/button/button.css" />
+  <link rel="stylesheet" href="./card.css" />
+  <style>
+    body { font-family: var(--fontFamily-sans); background: var(--color-bg-surface); color: var(--color-fg-default); margin: 0; padding: var(--space-7); }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); max-width: 760px; }
+  </style>
+</head>
+<body>
+  <h1>Card</h1>
+
+  <h2>Content + actions</h2>
+  <div class="grid">
+    <article class="card">
+      <header class="card__header">
+        <h3 class="card__title">Production deploy</h3>
+        <span class="badge badge--success">Live</span>
+      </header>
+      <p class="card__body">v2.4.0 shipped to all regions 4 minutes ago. No error-rate change detected.</p>
+      <footer class="card__actions">
+        <button class="btn btn--sm btn--secondary" type="button">View logs</button>
+        <button class="btn btn--sm btn--primary" type="button">Promote</button>
+      </footer>
+    </article>
+
+    <article class="card">
+      <header class="card__header">
+        <h3 class="card__title">Billing</h3>
+        <span class="badge badge--warning">Past due</span>
+      </header>
+      <p class="card__body">Your invoice for May is 3 days overdue. Update your payment method to avoid interruption.</p>
+      <footer class="card__actions">
+        <button class="btn btn--sm btn--primary" type="button">Pay now</button>
+      </footer>
+    </article>
+  </div>
+
+  <h2>Body only</h2>
+  <div class="grid">
+    <article class="card">
+      <h3 class="card__title">What's new</h3>
+      <p class="card__body">Dark mode, faster search, and a redesigned settings page. Read the full changelog for details.</p>
+    </article>
+  </div>
+
+  <h2>Interactive (entire card is a link)</h2>
+  <div class="grid">
+    <a class="card card--interactive" href="#">
+      <header class="card__header">
+        <h3 class="card__title">Open project →</h3>
+        <span class="badge badge--info">12 tasks</span>
+      </header>
+      <p class="card__body">Click anywhere on this card to open the project. Hover and tab to see the affordance.</p>
+    </a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!--
+  Card molecule — a surface that groups related content and (optionally) actions.
+  Composes Badge + Button atoms. The card owns the surface (bg, border, radius,
+  padding, shadow) and slots; the atoms inside are unmodified.
+  Use .card--interactive ONLY when the whole card is a single link/button.
+-->
+<article class="card">
+  <header class="card__header">
+    <h3 class="card__title">Production deploy</h3>
+    <span class="badge badge--success">Live</span>
+  </header>
+  <p class="card__body">v2.4.0 shipped to all regions 4 minutes ago. No error-rate change detected.</p>
+  <footer class="card__actions">
+    <button class="btn btn--sm btn--secondary" type="button">View logs</button>
+    <button class="btn btn--sm btn--primary" type="button">Promote</button>
+  </footer>
+</article>

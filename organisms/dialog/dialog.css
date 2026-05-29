@@ -1,0 +1,82 @@
+/* Dialog organism. Token-only styling — no raw values permitted.
+   Built on the native <dialog> element. Composes Button + Icon atoms. */
+
+.dialog {
+  width: calc(100% - var(--space-8));
+  max-width: var(--dialog-maxWidth);
+  padding: 0;
+  border: none;
+  border-radius: var(--dialog-radius);
+  background: var(--dialog-bg);
+  color: var(--color-fg-default);
+  box-shadow: var(--dialog-shadow);
+  font-family: var(--fontFamily-sans);
+}
+
+/* Custom properties on :root inherit into ::backdrop. */
+.dialog::backdrop {
+  background: var(--dialog-overlayBg);
+}
+
+.dialog__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dialog-gap);
+  padding: var(--dialog-padding);
+}
+
+.dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.dialog__title {
+  margin: 0;
+  font-size: var(--dialog-titleSize);
+  font-weight: var(--dialog-titleWeight);
+  color: var(--color-fg-default);
+}
+
+.dialog__desc {
+  margin: 0;
+  color: var(--dialog-descColor);
+  line-height: var(--lineHeight-normal);
+}
+
+.dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* Icon-only close button in the header corner. */
+.dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.dialog__close:hover { background: var(--color-bg-subtle); color: var(--color-fg-default); }
+.dialog__close:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+/* Enter animation, gated on motion preference. */
+.dialog[open] { animation: dialog-in var(--motion-duration-base) var(--motion-easing-emphasized); }
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(var(--space-3)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] { animation: none; }
+  .dialog__close { transition: none; }
+}

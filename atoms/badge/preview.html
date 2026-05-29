@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Badge — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="./badge.css" />
+  <style>
+    body { font-family: var(--fontFamily-sans); background: var(--color-bg-canvas); color: var(--color-fg-default); margin: 0; padding: var(--space-7); }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  </style>
+</head>
+<body>
+  <h1>Badge</h1>
+
+  <h2>Tones</h2>
+  <div class="row">
+    <span class="badge badge--neutral">Draft</span>
+    <span class="badge badge--success">Active</span>
+    <span class="badge badge--danger">Failed</span>
+    <span class="badge badge--warning">Pending</span>
+    <span class="badge badge--info">Beta</span>
+  </div>
+
+  <h2>With status dot</h2>
+  <div class="row">
+    <span class="badge badge--dot badge--neutral">Offline</span>
+    <span class="badge badge--dot badge--success">Online</span>
+    <span class="badge badge--dot badge--danger">Error</span>
+    <span class="badge badge--dot badge--warning">Degraded</span>
+    <span class="badge badge--dot badge--info">Syncing</span>
+  </div>
+
+  <h2>As a count</h2>
+  <div class="row">
+    <span class="badge badge--neutral">12</span>
+    <span class="badge badge--danger">3</span>
+    <span class="badge badge--info">99+</span>
+  </div>
+</body>
+</html>

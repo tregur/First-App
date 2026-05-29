@@ -1,0 +1,25 @@
+{
+  "component": "molecules/card",
+  "lastEvaluated": "2026-05-29T12:00:00Z",
+  "useCases": [
+    { "name": "Group related content on a surface", "supported": true,  "notes": "header/body/actions slots" },
+    { "name": "Status-tagged item",                  "supported": true,  "notes": "composes Badge in the header" },
+    { "name": "Content + primary/secondary actions", "supported": true,  "notes": "composes Button in the footer" },
+    { "name": "Body-only informational card",        "supported": true,  "notes": "title + body, no actions" },
+    { "name": "Whole-card link affordance",          "supported": true,  "notes": ".card--interactive with focus-within ring" },
+    { "name": "Grid of equal cards",                 "supported": true,  "notes": "verified in auto-fill grid in preview" },
+    { "name": "Media/cover image card",              "supported": false, "notes": "no media slot yet" },
+    { "name": "Selectable (checkbox) card",          "supported": false, "notes": "needs a selection control + state" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 5, "note": "semantic article/header/footer; focus-within ring for interactive case" },
+    "composability":   { "score": 5, "note": "composes Badge + Button atoms unchanged; works in a grid" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard present" },
+    "previewCoverage": { "score": 4, "note": "content/body-only/interactive shown; media + selectable not yet (gaps)" }
+  },
+  "useCaseScore": 8,
+  "qualityScore": 10,
+  "compositeScore": 9,
+  "band": "Flagship"
+}

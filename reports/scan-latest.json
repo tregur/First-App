@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-05-23T10:15:52.232Z",
+  "generatedAt": "2026-05-29T10:14:16.262Z",
   "totals": {
-    "components": 1,
+    "components": 7,
     "perLayer": {
-      "atoms": 1,
-      "molecules": 0,
-      "organisms": 0,
+      "atoms": 4,
+      "molecules": 2,
+      "organisms": 1,
       "templates": 0,
       "pages": 0
     },
@@ -13,8 +13,8 @@
     "errors": 0
   },
   "tokens": {
-    "defined": 130,
-    "orphanCount": 93,
+    "defined": 212,
+    "orphanCount": 96,
     "orphanSample": [
       "--color-neutral-0",
       "--color-neutral-50",
@@ -33,6 +33,25 @@
   "components": [
     {
       "layer": "atoms",
+      "name": "badge",
+      "files": {
+        "markup": "badge.html",
+        "css": "badge.css",
+        "scorecard": "badge.scorecard.json",
+        "notion": "badge.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 7,
+        "supported": 5,
+        "gaps": [
+          "Removable / dismissible chip",
+          "Notification overlay on an icon"
+        ]
+      }
+    },
+    {
+      "layer": "atoms",
       "name": "button",
       "files": {
         "markup": "button.html",
@@ -48,6 +67,103 @@
           "Icon-only action",
           "Split-button menu",
           "Toggle (on/off)"
+        ]
+      }
+    },
+    {
+      "layer": "atoms",
+      "name": "icon",
+      "files": {
+        "markup": "icon.html",
+        "css": "icon.css",
+        "scorecard": "icon.scorecard.json",
+        "notion": "icon.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 8,
+        "supported": 6,
+        "gaps": [
+          "Multi-color / duotone glyphs",
+          "Centralized sprite registry"
+        ]
+      }
+    },
+    {
+      "layer": "atoms",
+      "name": "input",
+      "files": {
+        "markup": "input.html",
+        "css": "input.css",
+        "scorecard": "input.scorecard.json",
+        "notion": "input.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 9,
+        "supported": 6,
+        "gaps": [
+          "Leading/trailing adornment",
+          "Inline character/format mask",
+          "Select / combobox"
+        ]
+      }
+    },
+    {
+      "layer": "molecules",
+      "name": "card",
+      "files": {
+        "markup": "card.html",
+        "css": "card.css",
+        "scorecard": "card.scorecard.json",
+        "notion": "card.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 8,
+        "supported": 6,
+        "gaps": [
+          "Media/cover image card",
+          "Selectable (checkbox) card"
+        ]
+      }
+    },
+    {
+      "layer": "molecules",
+      "name": "form-field",
+      "files": {
+        "markup": "form-field.html",
+        "css": "form-field.css",
+        "scorecard": "form-field.scorecard.json",
+        "notion": "form-field.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 8,
+        "supported": 6,
+        "gaps": [
+          "Grouped fields (fieldset)",
+          "Horizontal (label-left) layout"
+        ]
+      }
+    },
+    {
+      "layer": "organisms",
+      "name": "dialog",
+      "files": {
+        "markup": "dialog.html",
+        "css": "dialog.css",
+        "scorecard": "dialog.scorecard.json",
+        "notion": "dialog.notion.md"
+      },
+      "issues": [],
+      "useCaseStats": {
+        "total": 9,
+        "supported": 6,
+        "gaps": [
+          "Non-modal / popover dialog",
+          "Scrollable long content",
+          "Multi-step (wizard) flow"
         ]
       }
     }

@@ -38,7 +38,8 @@
       "100": { "$value": "#fef3c7", "$type": "color" },
       "500": { "$value": "#f59e0b", "$type": "color" },
       "700": { "$value": "#b45309", "$type": "color" }
-    }
+    },
+    "overlay": { "$value": "rgba(15, 23, 42, 0.55)", "$type": "color" }
   },
   "space": {
     "0":  { "$value": "0",     "$type": "dimension" },

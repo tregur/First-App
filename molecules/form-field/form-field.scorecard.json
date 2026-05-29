@@ -1,0 +1,25 @@
+{
+  "component": "molecules/form-field",
+  "lastEvaluated": "2026-05-29T12:00:00Z",
+  "useCases": [
+    { "name": "Labelled single input",          "supported": true,  "notes": "label[for] + input[id] wiring" },
+    { "name": "Helper text",                     "supported": true,  "notes": "help line linked via aria-describedby" },
+    { "name": "Required field indication",       "supported": true,  "notes": "visual * (aria-hidden) + native required" },
+    { "name": "Inline validation error",         "supported": true,  "notes": "aria-invalid + error linked via aria-describedby" },
+    { "name": "Disabled field with context",     "supported": true,  "notes": "disabled input keeps help text readable" },
+    { "name": "Multi-line field",                "supported": true,  "notes": "wraps textarea.input identically" },
+    { "name": "Grouped fields (fieldset)",       "supported": false, "notes": "needs a FieldSet molecule for radio/checkbox groups" },
+    { "name": "Horizontal (label-left) layout",  "supported": false, "notes": "only vertical layout shipped" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values" },
+    "accessibility":   { "score": 5, "note": "programmatic label + describedby + invalid wiring documented and shown" },
+    "composability":   { "score": 5, "note": "pure composition of the Input atom; no atom forking" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard present" },
+    "previewCoverage": { "score": 5, "note": "default/required/invalid/disabled/multiline all shown" }
+  },
+  "useCaseScore": 8,
+  "qualityScore": 10,
+  "compositeScore": 9,
+  "band": "Flagship"
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dialog — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="../../atoms/button/button.css" />
+  <link rel="stylesheet" href="../../atoms/icon/icon.css" />
+  <link rel="stylesheet" href="./dialog.css" />
+  <style>
+    body { font-family: var(--fontFamily-sans); background: var(--color-bg-surface); color: var(--color-fg-default); margin: 0; padding: var(--space-7); }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+    .result { margin-top: var(--space-5); font-size: var(--fontSize-sm); color: var(--color-fg-muted); }
+  </style>
+</head>
+<body>
+  <h1>Dialog</h1>
+  <p class="result">Native <code>&lt;dialog&gt;</code>: focus trap, Esc-to-close, inert background, and <code>::backdrop</code> are all free. Open one below.</p>
+
+  <h2>Destructive confirm</h2>
+  <div class="row">
+    <button class="btn btn--md btn--danger" type="button" data-open="dialog-confirm">Delete project…</button>
+  </div>
+
+  <h2>Form in a dialog</h2>
+  <div class="row">
+    <button class="btn btn--md btn--primary" type="button" data-open="dialog-form">Invite teammate…</button>
+  </div>
+
+  <p class="result" id="result" aria-live="polite"></p>
+
+  <!-- Destructive confirm dialog -->
+  <dialog class="dialog" id="dialog-confirm" aria-labelledby="dc-title" aria-describedby="dc-desc">
+    <form method="dialog" class="dialog__panel">
+      <header class="dialog__header">
+        <h2 class="dialog__title" id="dc-title">Delete project</h2>
+        <button class="dialog__close" type="submit" value="cancel" aria-label="Close">
+          <svg class="icon icon--sm icon--inherit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <p class="dialog__desc" id="dc-desc">This permanently deletes <strong>Apollo</strong> and all of its data. This action cannot be undone.</p>
+      <footer class="dialog__footer">
+        <button class="btn btn--md btn--secondary" type="submit" value="cancel">Cancel</button>
+        <button class="btn btn--md btn--danger" type="submit" value="confirm">Delete project</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Form dialog -->
+  <dialog class="dialog" id="dialog-form" aria-labelledby="df-title" aria-describedby="df-desc">
+    <form method="dialog" class="dialog__panel">
+      <header class="dialog__header">
+        <h2 class="dialog__title" id="df-title">Invite teammate</h2>
+        <button class="dialog__close" type="submit" value="cancel" aria-label="Close">
+          <svg class="icon icon--sm icon--inherit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <p class="dialog__desc" id="df-desc">They'll get an email invite to join your workspace.</p>
+      <footer class="dialog__footer">
+        <button class="btn btn--md btn--secondary" type="submit" value="cancel">Cancel</button>
+        <button class="btn btn--md btn--primary" type="submit" value="confirm">Send invite</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    const result = document.getElementById('result');
+    // Open
+    document.querySelectorAll('[data-open]').forEach((btn) => {
+      btn.addEventListener('click', () => document.getElementById(btn.dataset.open).showModal());
+    });
+    // Backdrop click closes (click landing on the dialog element itself, not its panel)
+    document.querySelectorAll('dialog.dialog').forEach((dlg) => {
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close('cancel'); });
+      dlg.addEventListener('close', () => {
+        result.textContent = `"${dlg.querySelector('.dialog__title').textContent}" closed with: ${dlg.returnValue || 'dismissed'}`;
+      });
+    });
+  </script>
+</body>
+</html>

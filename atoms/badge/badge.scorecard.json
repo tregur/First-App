@@ -1,0 +1,24 @@
+{
+  "component": "atoms/badge",
+  "lastEvaluated": "2026-05-29T12:00:00Z",
+  "useCases": [
+    { "name": "Status label (active/failed/pending)", "supported": true,  "notes": "five semantic tones" },
+    { "name": "Status with leading dot",               "supported": true,  "notes": ".badge--dot tracks the tone via currentColor" },
+    { "name": "Count / numeric indicator",             "supported": true,  "notes": "short counts; 99+ overflow by content" },
+    { "name": "Category / metadata tag",               "supported": true,  "notes": "neutral tone for non-status labels" },
+    { "name": "Color-independent meaning",             "supported": true,  "notes": "text always present; never color-only" },
+    { "name": "Removable / dismissible chip",          "supported": false, "notes": "needs interactive Chip molecule with a close control" },
+    { "name": "Notification overlay on an icon",       "supported": false, "notes": "positioning belongs to a host wrapper, not the atom" }
+  ],
+  "axes": {
+    "tokenPurity":     { "score": 5, "note": "scanner reports 0 raw values; tones via status bg/fg tokens" },
+    "accessibility":   { "score": 5, "note": "text-bearing; AA contrast tones; not color-only" },
+    "composability":   { "score": 4, "note": "drops into cards/tables/lists; overlay positioning is a host concern" },
+    "documentation":   { "score": 5, "note": "README + notion.md + scorecard present" },
+    "previewCoverage": { "score": 5, "note": "tones, dot, and count usages all shown" }
+  },
+  "useCaseScore": 7,
+  "qualityScore": 10,
+  "compositeScore": 8,
+  "band": "Stable"
+}

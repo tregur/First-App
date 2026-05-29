@@ -21,17 +21,11 @@ Entries are ordered by `score` descending, with `status: pending` entries first.
 
 ### Radix UI · Dialog (modal)
 - **Source:** https://www.radix-ui.com/primitives/docs/components/dialog
-- **Status:** pending
-- **Why it's worth studying:** widely-cited reference for accessible modal mechanics — focus trap, scroll lock, escape handling, portal rendering. Their compound-component API is a teaching example.
-- **What we'd take:** the a11y mechanics and the compound subcomponent shape (`Dialog`, `Dialog.Trigger`, `Dialog.Content`, `Dialog.Title`, `Dialog.Description`, `Dialog.Close`).
-- **What we'd leave:** the React coupling — we'd port the structural pattern, not the implementation.
-- **Use cases it solves well:**
-  1. Confirm destructive action
-  2. Multi-step task without leaving the page
-  3. Quick edit without a route change
-  4. Light onboarding moments
-  5. Error / blocking state
-- **Score:** 9/10 (provisional — needs full evaluation by the nightly agent)
+- **Status:** shipped → `organisms/dialog` (2026-05-29)
+- **Why it mattered:** widely-cited reference for accessible modal mechanics — focus trap, scroll lock, escape handling, portal rendering. Their compound-component API is a teaching example.
+- **What we took:** the a11y contract (labelledby/describedby, focus trap + restore, Esc, inert background) and the structural slots (header/title/desc/footer/close).
+- **What we left:** the React coupling and JS-reimplemented focus trap — we ported the structure onto the **native `<dialog>` element**, which gives focus trap, Esc, inert background, and `::backdrop` for free.
+- **Outcome:** Dialog organism scored 8/10 (Stable) on first commit. Remaining gaps tracked in its scorecard (non-modal mode, long-content scroll, wizard).
 
 ### shadcn/ui · Toast
 - **Source:** https://ui.shadcn.com/docs/components/sonner
@@ -65,3 +59,55 @@ Entries are ordered by `score` descending, with `status: pending` entries first.
   2. Filtered list with zero results
   3. Permission-restricted region
 - **Score:** 8/10
+
+### Vercel Geist · Switch (toggle)
+- **Source:** https://vercel.com/geist/switch
+- **Status:** pending
+- **Why it's worth studying:** the canonical binary on/off control. Directly closes our tracked **Button → toggle** gap. Crisp thumb motion, clear checked/unchecked affordance, `role="switch"` + `aria-checked` semantics, keyboard space/enter toggle.
+- **What we'd take:** the `role="switch"` a11y contract and the motion (gated on reduced-motion).
+- **What we'd leave:** Vercel-specific sizing scale; we'd map to our space tokens.
+- **Use cases it solves well:**
+  1. Toggle a setting on/off instantly (no save button)
+  2. Enable/disable a feature flag
+  3. Compact on/off inside a list row
+  4. Opt in/out of a preference
+- **Score:** 8/10
+
+### shadcn/ui · Select (combobox)
+- **Source:** https://ui.shadcn.com/docs/components/select
+- **Status:** pending
+- **Why it's worth studying:** closes our tracked **Input → "Select / combobox" gap**. Strong keyboard model (type-ahead, arrow/Home/End, Esc), listbox semantics, and a trigger that visually matches our Input atom.
+- **What we'd take:** the listbox/option ARIA pattern and trigger-matches-input styling.
+- **What we'd leave:** the popover-positioning library; we'd start with the native `<select>` styled to match, then layer a custom listbox only if needed.
+- **Use cases it solves well:**
+  1. Choose one option from a known set
+  2. Type-ahead filtering of a long list
+  3. Grouped options
+  4. Form field selection (composes into FormField)
+- **Score:** 8/10
+
+### Radix UI · Tooltip
+- **Source:** https://www.radix-ui.com/primitives/docs/components/tooltip
+- **Status:** pending
+- **Why it's worth studying:** the reference for hover/focus hint mechanics done accessibly — delay timing, focus parity (not hover-only), `aria-describedby` wiring, dismiss on Esc. Pairs naturally with icon-only buttons (another tracked gap).
+- **What we'd take:** the focus-parity rule and describedby wiring.
+- **What we'd leave:** the controlled-state React API.
+- **Use cases it solves well:**
+  1. Explain an icon-only control
+  2. Surface a truncated label in full
+  3. Give a keyboard shortcut hint
+- **Score:** 7/10
+
+### Carbon Design System · Data Table
+- **Source:** https://carbondesignsystem.com/components/data-table/usage/
+- **Status:** pending
+- **Why it's worth studying:** the most rigorous open data-table spec — sortable headers, selection, density, sticky header, empty/loading/error states, and a thorough a11y story. A high-leverage organism once our atoms/molecules are mature.
+- **What we'd take:** the state matrix (loading/empty/error) and the sort + selection a11y semantics.
+- **What we'd leave:** the heavy theming layer; we'd ride our own tokens.
+- **Use cases it solves well:**
+  1. Browse/sort a list of records
+  2. Select rows for a bulk action
+  3. Dense admin/data views
+  4. Paginated server-driven data
+  5. Empty / loading / error states
+- **Score:** 7/10

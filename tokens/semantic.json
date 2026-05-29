@@ -5,7 +5,8 @@
       "surface":   { "$value": "{color.neutral.50}",  "$type": "color" },
       "raised":    { "$value": "{color.neutral.0}",   "$type": "color" },
       "subtle":    { "$value": "{color.neutral.100}", "$type": "color" },
-      "inverse":   { "$value": "{color.neutral.900}", "$type": "color" }
+      "inverse":   { "$value": "{color.neutral.900}", "$type": "color" },
+      "overlay":   { "$value": "{color.overlay}",     "$type": "color" }
     },
     "fg": {
       "default":   { "$value": "{color.neutral.900}", "$type": "color" },
@@ -22,12 +23,26 @@
     "action": {
       "primary":         { "$value": "{color.blue.600}", "$type": "color" },
       "primaryHover":    { "$value": "{color.blue.700}", "$type": "color" },
-      "primaryActive":   { "$value": "{color.blue.900}", "$type": "color" }
+      "primaryActive":   { "$value": "{color.blue.900}", "$type": "color" },
+      "danger":          { "$value": "{color.red.500}",  "$type": "color" },
+      "dangerHover":     { "$value": "{color.red.700}",  "$type": "color" },
+      "dangerActive":    { "$value": "{color.red.700}",  "$type": "color" }
     },
     "status": {
-      "success": { "$value": "{color.green.700}", "$type": "color" },
-      "danger":  { "$value": "{color.red.700}",   "$type": "color" },
-      "warning": { "$value": "{color.amber.700}", "$type": "color" }
+      "success":   { "$value": "{color.green.700}", "$type": "color" },
+      "danger":    { "$value": "{color.red.700}",   "$type": "color" },
+      "warning":   { "$value": "{color.amber.700}", "$type": "color" },
+      "info":      { "$value": "{color.blue.700}",  "$type": "color" },
+      "successBg": { "$value": "{color.green.100}", "$type": "color" },
+      "successFg": { "$value": "{color.green.700}", "$type": "color" },
+      "dangerBg":  { "$value": "{color.red.100}",   "$type": "color" },
+      "dangerFg":  { "$value": "{color.red.700}",   "$type": "color" },
+      "warningBg": { "$value": "{color.amber.100}", "$type": "color" },
+      "warningFg": { "$value": "{color.amber.700}", "$type": "color" },
+      "infoBg":    { "$value": "{color.blue.100}",  "$type": "color" },
+      "infoFg":    { "$value": "{color.blue.700}",  "$type": "color" },
+      "neutralBg": { "$value": "{color.bg.subtle}", "$type": "color" },
+      "neutralFg": { "$value": "{color.fg.muted}",  "$type": "color" }
     }
   },
   "radius": {

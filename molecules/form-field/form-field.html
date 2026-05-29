@@ -1,0 +1,17 @@
+<!--
+  FormField molecule — Label + Input + help/error, wired for accessibility.
+  Composes the Input atom. The wrapper owns layout + label/help/error typography;
+  the control itself is the unmodified .input atom.
+  Wiring rules:
+    - label[for] === input[id]
+    - help/error id referenced by input[aria-describedby]
+    - invalid: add .form-field--invalid AND input[aria-invalid="true"]
+-->
+<div class="form-field">
+  <label class="form-field__label" for="ff-email">
+    Email <span class="form-field__required" aria-hidden="true">*</span>
+  </label>
+  <input class="input input--md" id="ff-email" type="email"
+         placeholder="you@example.com" aria-describedby="ff-email-help" required />
+  <p class="form-field__help" id="ff-email-help">We'll only use this to send receipts.</p>
+</div>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Icon — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="./icon.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <style>
+    body { font-family: var(--fontFamily-sans); background: var(--color-bg-canvas); color: var(--color-fg-default); margin: 0; padding: var(--space-7); }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; }
+    .cell { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-size: var(--fontSize-xs); color: var(--color-fg-subtle); }
+  </style>
+</head>
+<body>
+  <h1>Icon</h1>
+
+  <h2>Library (md)</h2>
+  <div class="row">
+    <div class="cell">
+      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      arrow
+    </div>
+    <div class="cell">
+      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      check
+    </div>
+    <div class="cell">
+      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+      close
+    </div>
+    <div class="cell">
+      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      search
+    </div>
+    <div class="cell">
+      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      plus
+    </div>
+    <div class="cell">
+      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      alert
+    </div>
+  </div>
+
+  <h2>Sizes</h2>
+  <div class="row">
+    <div class="cell"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>sm</div>
+    <div class="cell"><svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>md</div>
+    <div class="cell"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>lg</div>
+  </div>
+
+  <h2>Tone</h2>
+  <div class="row">
+    <div class="cell"><svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>default</div>
+    <div class="cell"><svg class="icon icon--md icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>muted</div>
+  </div>
+
+  <h2>Composed in a button (inherits color)</h2>
+  <div class="row">
+    <button class="btn btn--md btn--primary">
+      <svg class="icon icon--sm icon--inherit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      New item
+    </button>
+    <button class="btn btn--md btn--secondary">
+      <svg class="icon icon--sm icon--inherit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      Search
+    </button>
+  </div>
+</body>
+</html>

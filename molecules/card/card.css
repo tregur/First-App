@@ -1,0 +1,63 @@
+/* Card molecule. Token-only styling — no raw values permitted.
+   Owns the surface + slots; composes Badge + Button atoms (loaded alongside). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  padding: var(--card-padding);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.card__title {
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  font-size: var(--card-titleSize);
+  font-weight: var(--card-titleWeight);
+  color: var(--color-fg-default);
+}
+
+.card__body {
+  margin: 0;
+  font-family: var(--fontFamily-sans);
+  color: var(--card-bodyColor);
+  line-height: var(--lineHeight-normal);
+}
+
+.card__actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Whole-card affordance — only when the entire card is one link/button. */
+.card--interactive {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    box-shadow   var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.card--interactive:hover {
+  box-shadow: var(--card-shadowHover);
+  border-color: var(--color-border-strong);
+}
+.card--interactive:focus-within {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--interactive { transition: none; }
+}

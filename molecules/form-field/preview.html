@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FormField — preview</title>
+  <link rel="stylesheet" href="../../tokens/build/tokens.css" />
+  <link rel="stylesheet" href="../../atoms/input/input.css" />
+  <link rel="stylesheet" href="./form-field.css" />
+  <style>
+    body { font-family: var(--fontFamily-sans); background: var(--color-bg-canvas); color: var(--color-fg-default); margin: 0; padding: var(--space-7); }
+    h1 { font-size: var(--fontSize-2xl); margin: 0 0 var(--space-6); }
+    h2 { font-size: var(--fontSize-lg); margin: var(--space-7) 0 var(--space-4); color: var(--color-fg-muted); }
+    .stack { display: flex; flex-direction: column; gap: var(--space-6); max-width: 380px; }
+  </style>
+</head>
+<body>
+  <h1>FormField</h1>
+
+  <h2>States</h2>
+  <div class="stack">
+    <!-- default + help -->
+    <div class="form-field">
+      <label class="form-field__label" for="p-email">Email</label>
+      <input class="input input--md" id="p-email" type="email" placeholder="you@example.com" aria-describedby="p-email-help" />
+      <p class="form-field__help" id="p-email-help">We'll only use this to send receipts.</p>
+    </div>
+
+    <!-- required -->
+    <div class="form-field">
+      <label class="form-field__label" for="p-name">Full name <span class="form-field__required" aria-hidden="true">*</span></label>
+      <input class="input input--md" id="p-name" type="text" required />
+    </div>
+
+    <!-- invalid -->
+    <div class="form-field form-field--invalid">
+      <label class="form-field__label" for="p-pw">Password <span class="form-field__required" aria-hidden="true">*</span></label>
+      <input class="input input--md" id="p-pw" type="password" value="123" aria-invalid="true" aria-describedby="p-pw-error" />
+      <p class="form-field__error" id="p-pw-error">Must be at least 8 characters.</p>
+    </div>
+
+    <!-- disabled -->
+    <div class="form-field">
+      <label class="form-field__label" for="p-org">Organization</label>
+      <input class="input input--md" id="p-org" type="text" value="Acme Inc." disabled aria-describedby="p-org-help" />
+      <p class="form-field__help" id="p-org-help">Managed by your administrator.</p>
+    </div>
+
+    <!-- multi-line -->
+    <div class="form-field">
+      <label class="form-field__label" for="p-note">Notes</label>
+      <textarea class="input input--md" id="p-note" rows="3" placeholder="Anything we should know?"></textarea>
+    </div>
+  </div>
+</body>
+</html>
