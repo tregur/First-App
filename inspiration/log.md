@@ -56,6 +56,44 @@ Entries are ordered by `score` descending, with `status: pending` entries first.
   3. Filter scope (mine / team / all)
 - **Score:** 7/10
 
+### Vercel Geist · Command Menu (cmdk)
+- **Source:** https://vercel.com/geist (cmdk package)
+- **Status:** pending
+- **Why it's worth studying:** the modern reference for keyboard-driven navigation and action invocation. Pairs naturally with our scoring habit (every command is a scored use case).
+- **What we'd take:** the input-driven filtering model, the grouped result shape, the keyboard contract (cmd-k to open, ↑/↓ to navigate, enter to commit, escape to dismiss).
+- **What we'd leave:** the React package itself — we'd port the structural pattern.
+- **Use cases it solves well:**
+  1. Global search / "go anywhere" navigation
+  2. Action launcher (run a command without finding a button)
+  3. Recently-used / contextual recall
+  4. Lightweight inline picker (project, account, theme)
+- **Score:** 8/10
+- **Added:** 2026-05-31 nightly
+
+### Carbon · Notification Banner
+- **Source:** https://carbondesignsystem.com/components/notification/
+- **Status:** pending
+- **Why it's worth studying:** fills the gap between transient Toast and blocking Dialog — a persistent inline message bound to a region. Carbon's variants (info / success / warning / error) and roles (low-contrast / high-contrast) are well-thought-through.
+- **What we'd take:** the role taxonomy + the inline placement contract (banner belongs to the region it warns about, not the global frame).
+- **Use cases it solves well:**
+  1. Persistent system status (degraded service)
+  2. Inline error explaining a failed save
+  3. Permission / trial / quota warnings on a specific surface
+  4. Migration / deprecation notice scoped to a page
+- **Score:** 7/10
+- **Added:** 2026-05-31 nightly
+
+### Apple HIG · Action Sheet
+- **Source:** https://developer.apple.com/design/human-interface-guidelines/action-sheets
+- **Status:** pending
+- **Why it's worth studying:** the canonical mobile pattern for destructive confirmation — slides up from bottom, lists the action in red, cancel beneath, dismisses by tap-outside. Defines a contract we'll want when we add a mobile surface.
+- **Use cases it solves well:**
+  1. Confirm destructive action on mobile
+  2. Choose-one-of-few without a full modal
+  3. Sheet-anchored secondary menu
+- **Score:** 6/10 (lower web leverage; included to set the mobile contract early)
+- **Added:** 2026-05-31 nightly
+
 ### Stripe Dashboard · Inline empty state
 - **Source:** observation
 - **Status:** pending
